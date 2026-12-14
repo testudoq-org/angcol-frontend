@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#23242a" />
+  <title>Anglican Lectionary Viewer</title>
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <script>
+    // Minimal synchronous stub for __BASE_PATH__ (used by main.js)
+    (function() {
+      var p = window.location.pathname || '/';
+      var m = p.match(/^\/([^\/]+)\//);
+      window.__BASE_PATH__ = m ? '/' + m[1] + '/' : '/';
+    })();
+  </script>
+  <!-- Google Fonts: Inter (UI), EB Garamond (liturgical), Noto Sans (Māori) - font-display:swap -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=EB+Garamond:ital,wght@0,400;0,700;1,400&family=Noto+Sans:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="editorial-theme.css">
+</head>
+<body>
+  <a href="#main" class="skip-to-content" tabindex="0">Skip to main content</a>
+  <div class="parallax-bg">
+    <header class="header-liturgical" role="banner" aria-label="Site Header" data-qa="main-header">
+      <div class="header-inner">
+        <div class="header-cross" aria-hidden="true">
+          <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+            <rect x="28" y="4" width="8" height="56" rx="3" />
+            <rect x="8" y="18" width="48" height="8" rx="3" />
+          </svg>
+        </div>
+        <div class="header-title-wrap">
+          <h1 class="header-title" id="main-heading"><span class="church-name-en" lang="en"></span><span class="church-name-mi" lang="mi">Te Hāhi Mihinare Lectionary</span></h1>
+          <div class="header-subtitle"><span class="subtitle-en" lang="en">Anglican Church in Aotearoa, New Zealand and Polynesia</span><span class="subtitle-mi" lang="mi"></span></div>
+          <div class="year" id="lectionary-display"></div>
+        </div>
+      </div>
+      <div class="header-waves" aria-hidden="true">
+        <svg viewBox="0 0 600 54" preserveAspectRatio="none" fill="none">
+          <path d="M0 27 Q75 54 150 27 T300 27 T450 27 T600 27" stroke="#D4AF37" stroke-width="4" fill="none"/>
+          <path d="M0 40 Q100 10 200 40 T400 40 T600 40" stroke="#E9D7A1" stroke-width="2.5" fill="none" opacity="0.7"/>
+          <path d="M0 50 Q120 30 240 50 T480 50 T600 50" stroke="#D4AF37" stroke-width="1.5" fill="none" opacity="0.5"/>
+        </svg>
+      </div>
+    </header>
+    <aside id="sidebar" class="sidebar" role="complementary" aria-label="Sidebar" tabindex="0" hidden></aside>
+    <main class="container" id="main" role="main" aria-label="Main Content" tabindex="-1">
+      <!-- Help Panel: Onboarding -->
+      <section class="help-panel" id="help-panel" role="region" aria-label="Quick start guide" aria-expanded="true" tabindex="0">
+        <p><strong>Quick Start Guide</strong>
+          Select a date to view readings &middot; Tap a reading to open the full passage &middot; Use Prev / Next or ← → keys to navigate &middot; Press ☰ for display settings &middot; Click <strong>?</strong> to reopen this guide</p>
+        <button id="help-panel-dismiss" class="btn" type="button" aria-label="Dismiss help panel">Got it</button>
+      </section>
+  <!-- UI Overlay Toggle (persistent settings) -->
+  <div id="ui-controls-root" aria-hidden="false">
+    <button id="ui-toggle" class="btn ui-hamburger" aria-controls="ui-panel" aria-expanded="false" aria-label="Open display settings">
+      ☰
+    </button>
+
+    <div id="ui-panel" class="ui-overlay" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="ui-panel-title">
+      <div class="ui-panel-inner" role="document">
+        <header class="ui-panel-header">
+          <h2 id="ui-panel-title">Display settings</h2>
+          <button id="ui-close" class="btn ui-close-cross" aria-label="Close display settings">
+            <span aria-hidden="true" style="font-size:1.7rem; color:#D4AF37; font-family: var(--font-liturgical); font-weight:bold; line-height:1;">✝</span>
+            <span class="sr-only">Close</span>
+          </button>
+        </header>
+        <!-- Book/Reader View Toggle Section -->
+        <section class="ui-panel-section" data-ui-tier="quick" aria-labelledby="view-toggle-label">
+          <h3 id="view-toggle-label">View Mode</h3>
+          <div class="ui-controls">
+            <button class="btn ui-toggle-btn" data-setting="view" data-value="book" id="ui-view-book" aria-label="Book view">Book</button>
+            <button class="btn ui-toggle-btn" data-setting="view" data-value="reader" id="ui-view-reader" aria-label="Reader view">Reader</button>
+          </div>
+        </section>
+        <!-- Google Website Translator Widget Section -->
+        <section class="ui-panel-section" data-ui-tier="more" aria-labelledby="translator-label">
+          <h3 id="translator-label">Translate Website</h3>
+          <div class="ui-controls">
+            <div id="google-translate-widget" aria-label="Google Website Translator"></div>
+            <div class="privacy-notice" id="translator-privacy-notice" tabindex="0" aria-live="polite">
+              <!-- Privacy notice and Opt In/Opt Out button are injected dynamically by uiOverlay.js for accessibility and persistence -->
+            </div>
+          </div>
+        </section>
+
+        <section class="ui-panel-section" data-ui-tier="more" aria-labelledby="help-label">
+          <h3 id="help-label">Help</h3>
+          <div class="ui-controls">
+            <a id="help-link" class="btn" href="/help.html" target="_blank" rel="noopener" aria-label="Help / Lectionary Guide (opens in a new tab)">Help / Lectionary Guide</a>
+          </div>
+        </section>
+        <section class="ui-panel-section" data-ui-tier="more" aria-labelledby="apbook-label">
+          <h3 id="apbook-label">Anglican Prayer Book</h3>
+          <div class="ui-controls">
+            <a id="apbook-link" class="btn" href="https://anglicanprayerbook.nz/" target="_blank" rel="noopener" aria-label="Anglican Prayer Book (opens in a new tab)">Anglican Prayer Book</a>
+          </div>
+        </section>
+
+        <section class="ui-panel-section" data-ui-tier="more" aria-labelledby="layout-label">
+          <h3 id="layout-label">Layout</h3>
+          <div class="ui-controls">
+            <button class="btn ui-toggle-btn" data-setting="layout" data-value="full" id="ui-layout-full">Widescreen</button>
+            <button class="btn ui-toggle-btn" data-setting="layout" data-value="narrow" id="ui-layout-narrow">Narrow</button>
+          </div>
+        </section>
+
+        <section class="ui-panel-section" data-ui-tier="quick" aria-labelledby="theme-label">
+          <h3 id="theme-label">Theme</h3>
+          <div class="ui-controls">
+            <button class="btn ui-toggle-btn" data-setting="theme" data-value="light" id="ui-theme-light">Light</button>
+            <button class="btn ui-toggle-btn" data-setting="theme" data-value="dark" id="ui-theme-dark">Dark</button>
+          </div>
+        </section>
+
+        <section class="ui-panel-section" data-ui-tier="quick" aria-labelledby="font-label">
+          <h3 id="font-label">Font</h3>
+          <div class="ui-controls">
+            <button class="btn ui-toggle-btn" data-setting="font" data-value="inter" id="ui-font-inter">Inter (UI)</button>
+            <button class="btn ui-toggle-btn" data-setting="font" data-value="eb" id="ui-font-eb">EB Garamond (Liturgical)</button>
+          </div>
+        </section>
+
+        <section class="ui-panel-section" data-ui-tier="more" aria-labelledby="date-format-label">
+          <h3 id="date-format-label">Date Format</h3>
+          <div class="ui-controls">
+            <button class="btn ui-toggle-btn" data-setting="dateFormat" data-value="anglican" id="ui-date-format-anglican" aria-pressed="true">Anglican (NZ)</button>
+            <button class="btn ui-toggle-btn" data-setting="dateFormat" data-value="episcopalian" id="ui-date-format-episcopalian" aria-pressed="false">Episcopalian (US)</button>
+          </div>
+        </section>
+
+        <section class="ui-panel-section" data-ui-tier="quick" aria-labelledby="preview-label">
+          <h3 id="preview-label">Preview</h3>
+          <div class="ui-preview">
+            <div class="colour-indicator premium G" id="ui-preview-indicator">G</div>
+            <div class="ui-preview-text">Sample preview text</div>
+          </div>
+        </section>
+
+        <footer class="ui-panel-footer">
+          <button id="ui-reset" class="btn">Reset preferences</button>
+        </footer>
+      </div>
+    </div>
+  </div>
+
+      <section class="controls" aria-label="Controls" role="navigation">
+        <button type="button" id="controls-toggle" class="btn controls-toggle" aria-expanded="true" aria-controls="controls-body">Select date</button>
+        <span id="current-date" class="sr-only" aria-live="polite"></span>
+        <div id="controls-body">
+          <label for="date-picker">Select date</label>
+          <input id="date-picker" type="date" />
+
+          <label for="bible-version-select">Version</label>
+          <select id="bible-version-select" aria-label="Bible version"></select>
+          <div id="bible-version-current" aria-live="polite"></div>
+
+          <!-- Robust date picker initialization script -->
+          <!-- Date-picker initialization logic moved to js/main.js -->
+
+          <div class="actions">
+            <button class="btn btn-primary btn-deemphasized" id="load-day" aria-label="Load selected day">Load Day</button>
+            <button class="btn" id="load-today" aria-label="Load today">Today</button>
+            <button class="btn btn-secondary" id="open-help-inline" aria-label="Open quick start guide">?</button>
+            <!-- Load Month button removed as requested -->
+            <button class="btn btn-secondary" id="prev-day" aria-label="Previous day">← Previous Day</button>
+            <button class="btn btn-secondary" id="next-day" aria-label="Next day">Next Day →</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="content-area" class="content-area" aria-live="polite" data-qa="content-area">
+        <div class="loading">
+          <div class="spinner" aria-hidden="true" aria-labelledby="spinner-label">
+            <svg preserveAspectRatio="xMidYMid meet" width="260" height="180" viewBox="0 0 40 40" class="celtic-loader" xmlns="http://www.w3.org/2000/svg" focusable="false" aria-hidden="true">
+              <path d="M29.760000000000005 18.72 c0 7.28 -3.9200000000000004 13.600000000000001 -9.840000000000002 16.96 c -2.8800000000000003 1.6800000000000002 -6.24 2.64 -9.840000000000002 2.64 c -3.6 0 -6.88 -0.96 -9.76 -2.64 c0 -7.28 3.9200000000000004 -13.52 9.840000000000002 -16.96 c2.8800000000000003 -1.6800000000000002 6.24 -2.64 9.76 -2.64 S26.880000000000003 17.040000000000003 29.760000000000005 18.72 c5.84 3.3600000000000003 9.76 9.68 9.840000000000002 16.96 c -2.8800000000000003 1.6800000000000002 -6.24 2.64 -9.76 2.64 c -3.6 0 -6.88 -0.96 -9.840000000000002 -2.64 c -5.84 -3.3600000000000003 -9.76 -9.68 -9.76 -16.96 c0 -7.28 3.9200000000000004 -13.600000000000001 9.76 -16.96 C25.84 5.120000000000001 29.760000000000005 11.440000000000001 29.760000000000005 18.72z" pathLength="100" stroke-width="4" fill="none" class="track"></path>
+              <path d="M29.760000000000005 18.72 c0 7.28 -3.9200000000000004 13.600000000000001 -9.840000000000002 16.96 c -2.8800000000000003 1.6800000000000002 -6.24 2.64 -9.840000000000002 2.64 c -3.6 0 -6.88 -0.96 -9.76 -2.64 c0 -7.28 3.9200000000000004 -13.52 9.840000000000002 -16.96 c2.8800000000000003 -1.6800000000000002 6.24 -2.64 9.76 -2.64 S26.880000000000003 17.040000000000003 29.760000000000005 18.72 c5.84 3.3600000000000003 9.76 9.68 9.840000000000002 16.96 c -2.8800000000000003 1.6800000000000002 -6.24 2.64 -9.76 2.64 c -3.6 0 -6.88 -0.96 -9.840000000000002 -2.64 c -5.84 -3.3600000000000003 -9.76 -9.68 -9.76 -16.96 c0 -7.28 3.9200000000000004 -13.600000000000001 9.76 -16.96 C25.84 5.120000000000001 29.760000000000005 11.440000000000001 29.760000000000005 18.72z" pathLength="100" stroke-width="4" fill="none" class="car"></path>
+            </svg>
+          </div>
+          <p id="spinner-label">Select a date to view lectionary readings</p>
+        </div>
+      </section>
+
+      <!-- Month navigation removed for clarity and maintainability -->
+
+      <!-- Inline verse card container (primary output area) -->
+      <aside id="verse-card-container" class="verse-card-root" aria-live="polite" aria-label="Bible verse display area">
+        <section class="verse-card placeholder" aria-label="Bible verse card placeholder" tabindex="0">
+          <article aria-label="Verse card: John 3:16">
+            <h3 style="color: #9ca3af;">John 3:16</h3>
+            <p class="verse-body" style="color: #9ca3af; font-style: italic;">
+              Click on any Bible reference in the lectionary to view the passage here.
+            </p>
+          </article>
+        </section>
+      </aside>
+    </main>
+
+    <footer class="site-footer">
+      2025 &copy; Copyright. Creative Commons Attribution 4.0 International License. Author: Testudo
+    </footer>
+  </div>  <!-- End parallax wrapper -->
+
+  <!-- Core viewer script + event handler to resolve .reading-text clicks -->
+  <!-- Consolidated application script -->
+  <script src="js/lectionary-help.js" type="module"></script>
+  <script src="js/main.js" type="module"></script>
+  <script src="js/index-bootstrap.js" type="module"></script>
+  <script src="js/pwa.js" type="module"></script>
+</body>
+</html>

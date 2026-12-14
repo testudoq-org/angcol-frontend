@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Help — Lectionary Guide</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="lectionary-help.css">
+</head>
+<body>
+    <div id="ui-panel" class="ui-panel">
+      <header class="help-header" style="display:flex;align-items:center;gap:1rem;padding:0.5rem 1rem; background:var(--header-bg, var(--color-bg)); border-bottom:1px solid var(--color-border);">
+        <button id="ui-toggle" class="btn ui-hamburger" aria-controls="ui-panel-inner" aria-expanded="false" aria-label="Open display settings" type="button" style="font-size:1.5rem;display:inline-flex;align-items:center;justify-content:center;min-width:2.5rem;height:2.5rem;background:var(--color-btn-bg);color:var(--color-btn-text);border-radius:0.5rem;border:none;text-decoration:none;box-shadow:var(--btn-shadow);" tabindex="0" role="button">
+          ☰
+        </button>
+      </header>
+      <div class="ui-panel-inner hidden" role="document" aria-hidden="true" id="ui-panel-inner"
+        style="display:none;position:fixed;top:0;left:0;right:auto;height:100%;width:320px;box-shadow:0 4px 24px rgba(0,0,0,0.2);background:var(--color-surface,#fff);z-index:9999;">
+        <header class="ui-panel-header">
+          <h2 id="ui-panel-title">Display settings</h2>
+          <button id="ui-close" class="btn" aria-label="Close display settings">✕</button>
+        </header>
+
+        <section class="ui-panel-section" aria-labelledby="help-label">
+          <h3 id="help-label">Help</h3>
+          <div class="ui-controls">
+            <a id="help-link" class="btn" href="/index.html" target="_blank" rel="noopener" aria-label="Lectionary Application (opens in a new tab)">Lectionary Application</a>
+          </div>
+        </section>
+
+        <section class="ui-panel-section" aria-labelledby="layout-label">
+          <h3 id="layout-label">Layout</h3>
+          <div class="ui-controls">
+            <button class="btn ui-toggle-btn" data-setting="layout" data-value="full" id="ui-layout-full">Widescreen</button>
+            <button class="btn ui-toggle-btn" data-setting="layout" data-value="narrow" id="ui-layout-narrow">Narrow</button>
+          </div>
+        </section>
+
+        <section class="ui-panel-section" aria-labelledby="theme-label">
+          <h3 id="theme-label">Theme</h3>
+          <div class="ui-controls">
+            <button class="btn ui-toggle-btn active" data-setting="theme" data-value="light" id="ui-theme-light">Light</button>
+            <button class="btn ui-toggle-btn" data-setting="theme" data-value="dark" id="ui-theme-dark">Dark</button>
+          </div>
+        </section>
+
+        <section class="ui-panel-section" aria-labelledby="font-label">
+          <h3 id="font-label">Font</h3>
+          <div class="ui-controls">
+            <button class="btn ui-toggle-btn" data-setting="font" data-value="inter" id="ui-font-inter">Inter (UI)</button>
+            <button class="btn ui-toggle-btn" data-setting="font" data-value="eb" id="ui-font-eb">EB Garamond (Liturgical)</button>
+          </div>
+        </section>
+
+        <section class="ui-panel-section" aria-labelledby="preview-label">
+          <h3 id="preview-label">Preview</h3>
+          <div class="ui-preview">
+            <div class="colour-indicator premium G" id="ui-preview-indicator">G</div>
+            <div class="ui-preview-text">Sample preview text</div>
+          </div>
+        </section>
+
+        <footer class="ui-panel-footer">
+          <button id="ui-reset" class="btn">Reset preferences</button>
+        </footer>
+      </div>
+      <div style="padding:0.5rem 1rem;">
+      </div>
+      <div class="container">
+        <div class="header">
+            <h1>THE LECTIONARY</h1>
+            <div class="subtitle">TE MARAMATAKA</div>
+            <div class="year" id="lectionary-display">Year C - 2025</div>
+            <div class="subtitle">
+                THE ANGLICAN CHURCH<br>
+                IN AOTEAROA, NEW ZEALAND AND POLYNESIA
+            </div>
+        </div>
+
+        <div class="navigation">
+            <div class="nav-buttons" id="navButtons">
+                <!-- <button class="nav-btn active" data-section="overview">Overview</button> -->
+                <button class="nav-btn active" data-section="purpose">Purpose</button>
+                <button class="nav-btn" data-section="how-to-use">How to Use</button>
+                <!-- <button class="nav-btn" data-section="understanding">Understanding</button> -->
+                <button class="nav-btn" data-section="planning">Planning</button>
+                <!-- <button class="nav-btn" data-section="calendar">Calendar Info</button> -->
+                <button class="nav-btn" data-section="colors">Liturgical Colors</button>
+                <button class="nav-btn" data-section="saints">Common of Saints</button>
+                <button class="nav-btn" data-section="collects">Collects</button>
+                <button class="nav-btn" data-section="psalms">Psalms</button>
+                <button class="nav-btn" data-section="sundays_and_special_days">SUNDAYS & SPECIAL DAYS</button>
+                <!-- Added for new help topic: SUNDAYS & SPECIAL DAYS -->
+                <!-- <button class="nav-btn" data-section="navigation">Navigation</button> -->
+                <!-- <button class="nav-btn" data-section="search">Search</button> -->
+                <!-- <button class="nav-btn" data-section="license">License</button> -->
+            </div>
+        </div>
+
+        <div class="content">
+            <input type="text" class="search-box" placeholder="Search content..." id="searchBox">
+            
+            <div id="contentArea">
+                <div class="loading">Loading content...</div>
+            </div>
+        </div>
+      </div>
+    </div>
+
+  <script type="module" src="js/lectionary-help.js"></script>
+  <script type="module">
+    import { injectLectionary } from './js/lectionary-help.js';
+    document.addEventListener('DOMContentLoaded', function() {
+      injectLectionary('.year');
+    });
+  </script>
+  <script>
+    // Minimal dark-mode handling
+    function applyTheme(theme) {
+      document.documentElement.classList.toggle('theme-dark', theme === 'dark');
+    }
+    function getPreferredTheme() {
+      const saved = localStorage.getItem('theme');
+      if (saved === 'dark' || saved === 'light') return saved;
+      return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+    function setTheme(theme) {
+      localStorage.setItem('theme', theme);
+      applyTheme(theme);
+    }
+    document.addEventListener('DOMContentLoaded', function() {
+      applyTheme(getPreferredTheme());
+      var themeToggle = document.getElementById('theme-toggle');
+      if (themeToggle) {
+        themeToggle.addEventListener('click', function() {
+          const current = document.documentElement.classList.contains('theme-dark') ? 'dark' : 'light';
+          setTheme(current === 'dark' ? 'light' : 'dark');
+        });
+      }
+    });
+  </script>
+  <script>
+    // Panel toggle logic (minimal, test-safe, now uses inline display and left-side positioning)
+    document.addEventListener('DOMContentLoaded', function() {
+      var toggleBtn = document.getElementById('ui-toggle');
+      var panel = document.getElementById('ui-panel-inner');
+      var closeBtn = document.getElementById('ui-close');
+      function openPanel() {
+        if (!panel) return;
+        panel.style.display = '';
+        panel.style.left = '0';
+        panel.style.right = 'auto';
+        panel.setAttribute('aria-hidden', 'false');
+        if (toggleBtn) toggleBtn.setAttribute('aria-expanded', 'true');
+        panel.classList.remove('hidden');
+        // Focus first focusable element in panel
+        var focusable = panel.querySelector('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
+        if (focusable) focusable.focus();
+      }
+      function closePanel() {
+        if (!panel) return;
+        panel.style.display = 'none';
+        panel.setAttribute('aria-hidden', 'true');
+        if (toggleBtn) toggleBtn.setAttribute('aria-expanded', 'false');
+        panel.classList.add('hidden');
+        if (toggleBtn) toggleBtn.focus();
+      }
+      if (toggleBtn && panel) {
+        toggleBtn.addEventListener('click', function(e) {
+          var isHidden = panel.style.display === 'none' || panel.getAttribute('aria-hidden') === 'true';
+          if (isHidden) {
+            openPanel();
+          } else {
+            closePanel();
+          }
+        });
+        toggleBtn.removeAttribute('onclick');
+      }
+      if (closeBtn && panel) {
+        closeBtn.addEventListener('click', function(e) {
+          closePanel();
+        });
+      }
+    });
+  </script>
+</body>
+</html>

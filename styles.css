@@ -1,0 +1,4186 @@
+/* Visually hidden but accessible to screen readers */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+:root {
+  /* Skip-to-content link for accessibility */
+  --skip-link-bg: #23242a;
+  --skip-link-color: #fff8e1;
+  --skip-link-focus-bg: #D4AF37;
+  --skip-link-focus-color: #23242a;
+  /* Spacing Scale */
+  --space-1: 0.25rem;   /* 4px */
+  --space-2: 0.5rem;    /* 8px */
+  --space-3: 0.75rem;   /* 12px */
+  --space-4: 1rem;      /* 16px */
+  --space-6: 1.5rem;    /* 24px */
+  --space-8: 2rem;      /* 32px */
+  --space-12: 3rem;     /* 48px */
+
+  /* Color Tokens - Light Mode */
+  --color-success: #10b981;
+  --color-success-light: #d1fae5;
+  --color-success-dark: #047857;
+
+  --color-warning: #f59e0b;
+  --color-warning-light: #fef3c7;
+  --color-warning-dark: #d97706;
+
+  --color-error: #ef4444;
+  --color-error-light: #fee2e2;
+  --color-error-dark: #dc2626;
+
+  --color-info: #3b82f6;
+  --color-info-light: #dbeafe;
+  --color-info-dark: #2563eb;
+
+  --color-neutral-50: #f8fafc;
+  --color-neutral-100: #f1f5f9;
+  --color-neutral-200: #cbd5e1;
+  --color-neutral-300: #94a3b8;
+  --color-neutral-400: #94a3b8;
+  --color-neutral-500: #64748b;
+  --color-neutral-600: #475569;
+  --color-neutral-700: #334155;
+  --color-neutral-800: #1e293b;
+  --color-neutral-900: #0f172a;
+
+  /* Liturgical Colors */
+  --liturgical-green: #228b22;
+  --liturgical-violet: #8a2be2;
+  --liturgical-white: #ffffff;
+  --liturgical-red: #dc143c;
+
+  /* Premium Liturgical Gradients (preferred for colour indicators; fallbacks use solid vars) */
+  --liturgical-green-gradient: linear-gradient(135deg, #50c878 0%, #228b22 60%, rgba(34,139,34,0.95) 100%);
+  --liturgical-violet-gradient: linear-gradient(135deg, #b78cff 0%, #8a2be2 60%, #5d1fbf 100%);
+  --liturgical-white-gradient: linear-gradient(180deg, rgba(255,255,255,0.96), rgba(245,245,245,0.8));
+  --liturgical-red-gradient: linear-gradient(135deg, #ff6b6b 0%, #dc143c 60%, #b31222 100%);
+
+  /* Celtic-Māori Fusion Colors */
+  --celtic-emerald: #50c878;
+  --celtic-gold: #ffd700;
+  --celtic-burgundy: #800020;
+  --maori-kokowai: #a0522d;
+  --maori-black: #1c1c1c;
+  --kauri-brown: #8b4513;
+  --pohutukawa-red: #dc143c;
+  --silver-fern: #3e5e3e;
+  --pounamu-green: #4a7c59;
+
+  /* Semantic Color Assignments - Light Mode */
+  --bg-primary: var(--color-neutral-50);
+  --bg-secondary: var(--color-neutral-100);
+  --bg-tertiary: var(--color-neutral-200);
+  --bg-accent: var(--color-info);
+  --bg-accent-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  --bg-card: #ffffff;
+  --bg-success: var(--color-success-light);
+  --bg-warning: var(--color-warning-light);
+  --bg-error: var(--color-error-light);
+  --bg-collect: linear-gradient(135deg, #fef3c7, #f3e8ff);
+
+  --text-primary: var(--color-neutral-800);
+  --text-secondary: var(--color-neutral-600);
+  --text-tertiary: var(--color-neutral-500);
+  --text-accent: var(--color-info);
+  --text-success: var(--color-success-dark);
+  --text-warning: var(--color-warning-dark);
+  --text-error: var(--color-error-dark);
+  --text-inverse: #ffffff;
+  --text-date: #4c1d95;
+  --text-collect: #7c2d12;
+
+  /* Muted disabled label tokens:
+     --muted-base: rgba(255,255,255,0.70) ≈ 11.4:1 vs #1b1f34
+     --muted-hover: rgba(255,255,255,0.55) ≈ 8.3:1 vs #1b1f34
+     Accessibility rationale: using semi-opaque white increases perceived legibility on dark backgrounds while preserving visual tone.
+  */
+  --muted-base: rgba(255,255,255,0.70); /* more readable disabled label — ≈ 11.4:1 vs #1b1f34 */
+  --muted-hover: rgba(255,255,255,0.55); /* slightly more grayed (darker) on hover — ≈ 8.3:1 vs #1b1f34 */
+  --border-primary: var(--color-neutral-200);
+  --border-secondary: var(--color-neutral-300);
+  --border-accent: var(--color-info);
+  --border-success: var(--color-success);
+  --border-warning: var(--color-warning);
+  --border-error: var(--color-error);
+
+  --shadow-subtle: 0 1px 3px rgba(0,0,0,0.06);
+  --shadow-light: var(--shadow-subtle);
+  --shadow-medium: 0 6px 18px rgba(0,0,0,0.10);
+  --shadow-strong: 0 18px 40px rgba(0,0,0,0.18);
+  --shadow-hover: var(--shadow-medium);
+
+  /* Interaction tokens */
+  --hover-scale: 1.035;
+  --active-scale: 0.98;
+  --interaction-ease: cubic-bezier(.16,.84,.3,1);
+  --interaction-time: 220ms;
+
+  /* Shimmer tokens (lightweight, overrideable) */
+  --shimmer-angle: 90deg;
+  --shimmer-color: rgba(255,255,255,0.25);
+  --shimmer-duration: 1.6s;
+  --shimmer-ease: cubic-bezier(.16,.84,.3,1);
+
+  /* Responsive typography tokens (clamp) */
+  --fs-scale-xs: clamp(0.75rem, 1.2vw, 0.875rem);
+  --fs-scale-sm: clamp(0.875rem, 1.6vw, 1rem);
+  --fs-scale-md: clamp(1rem, 2.5vw, 1.125rem);
+  --fs-scale-lg: clamp(1.25rem, 3.2vw, 1.5rem);
+  --fs-scale-xl: clamp(1.5rem, 4.0vw, 2rem);
+
+  /* Font stacks */
+  --font-ui: "Inter", "Noto Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-liturgical: "EB Garamond", "Garamond", serif;
+
+  /* Layout tokens */
+  --max-content-width: 1200px;
+  --layout-gap: var(--space-6, 24px);
+  --lectionary-width: 380px;
+  /* NOTE: var() is invalid inside @media queries (lightningcss rejects it),
+     so media queries below must use the literal 900px. Keep in sync with this token. */
+  --grid-breakpoint: 900px;
+
+  /* Glassmorphism tokens (added) */
+  --glass-bg: rgba(255,255,255,0.55);
+  --glass-blur: 8px;
+  --glass-border: rgba(255,255,255,0.35);
+  --glass-accent: rgba(255,255,255,0.08);
+  --btn-secondary-bg: rgba(255,255,255,0.08);
+  --glass-elevation: var(--shadow-subtle);
+}
+
+/* Accessibility skip link */
+.skip-to-content {
+  position: absolute;
+  top: 0;
+  left: 0;
+  background: var(--skip-link-bg);
+  color: var(--skip-link-color);
+  padding: 0.5rem 1.5rem;
+  z-index: 10000;
+  font-size: 1rem;
+  border-radius: 0 0 1rem 1rem;
+  transform: translateY(-100%);
+  transition: transform 0.2s, background 0.2s, color 0.2s;
+  outline: none;
+}
+.skip-to-content:focus,
+.skip-to-content:active {
+  transform: translateY(0);
+  background: var(--skip-link-focus-bg);
+  color: var(--skip-link-focus-color);
+  box-shadow: 0 2px 8px rgba(212,175,55,0.18);
+}
+/* Sidebar styles */
+.sidebar {
+  display: none;
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 260px;
+  height: 100vh;
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  box-shadow: 2px 0 16px rgba(0,0,0,0.08);
+  z-index: 900;
+  overflow-y: auto;
+  border-right: 1px solid var(--border-primary);
+  padding: var(--space-4);
+}
+.sidebar[tabindex="0"]:not([hidden]) {
+  display: block;
+}
+
+/* Accessibility skip link */
+.skip-to-content {
+  position: absolute;
+  top: 0;
+  left: 0;
+  background: var(--skip-link-bg);
+  color: var(--skip-link-color);
+  padding: 0.5rem 1.5rem;
+  z-index: 10000;
+  font-size: 1rem;
+  border-radius: 0 0 1rem 1rem;
+  transform: translateY(-100%);
+  transition: transform 0.2s, background 0.2s, color 0.2s;
+  outline: none;
+}
+.skip-to-content:focus,
+.skip-to-content:active {
+  transform: translateY(0);
+  background: var(--skip-link-focus-bg);
+  color: var(--skip-link-focus-color);
+  box-shadow: 0 2px 8px rgba(212,175,55,0.18);
+}
+/* Sidebar styles */
+.sidebar {
+  display: none;
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 260px;
+  height: 100vh;
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  box-shadow: 2px 0 16px rgba(0,0,0,0.08);
+  z-index: 900;
+  overflow-y: auto;
+  border-right: 1px solid var(--border-primary);
+  padding: var(--space-4);
+}
+.sidebar[tabindex="0"]:not([hidden]) {
+  display: block;
+}
+
+/* Dark Mode */
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* Semantic Color Assignments - Dark Mode (improved) */
+    --bg-primary: var(--color-neutral-900);
+    --bg-secondary: var(--color-neutral-800);
+    --bg-tertiary: var(--color-neutral-700);
+    --bg-accent: var(--color-info);
+    --bg-accent-gradient: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+    --bg-card: #0b1220;
+    --bg-success: #064e3b;
+    --bg-warning: #78350f;
+    --bg-error: #7f1d1d;
+    --bg-collect: linear-gradient(135deg, #263425, #3a1f4f);
+
+    --button-bg-darkmode: rgb(189, 191, 194);
+    --button-text-darkmode: var(--text-primary);
+
+    --text-primary: var(--color-neutral-100);
+    /* increased luminance for secondary small/medium text to meet contrast on dark backgrounds */
+    --text-secondary: #d1dbe8;
+    --text-tertiary: var(--color-neutral-400);
+    /* brighter accent for links/labels to reach >=4.5:1 vs dark page */
+    --text-accent: #8fbfff;
+    --text-success: #34d399;
+    --text-warning: #fbbf24;
+    --text-error: #f87171;
+    /* explicit white for inverse text used on colored buttons/indicators */
+    --text-inverse: #ffffff;
+    /* tuned for large-date contrast (>=3:1) */
+    --text-date: #cbb8ff;
+    --text-collect: #fbbf24;
+
+    --border-primary: rgba(255,255,255,0.06);
+    --border-secondary: rgba(255,255,255,0.04);
+    --border-accent: #60a5fa;
+    --border-success: #10b981;
+    --border-warning: #f59e0b;
+    --border-error: #ef4444;
+
+    /* Glassmorphism tokens for dark mode */
+    --glass-bg: rgba(15, 23, 36, 0.75);
+    --glass-border: rgba(255, 255, 255, 0.08);
+    --glass-accent: rgba(255, 255, 255, 0.04);
+    --glass-elevation: 0 8px 32px rgba(0,0,0,0.4);
+
+    /* Cultural colors adjusted for dark backgrounds */
+    --celtic-emerald: #4ade80;
+    --celtic-gold: #facc15;
+    --pounamu-green: #22c55e;
+    --celtic-burgundy: #dc2626;
+    --maori-kokowai: #ea580c;
+
+    /* Enhanced shadows for dark mode */
+    --shadow-subtle: 0 2px 8px rgba(0, 0, 0, 0.35);
+    --shadow-light: 0 4px 12px rgba(0, 0, 0, 0.3);
+    --shadow-medium: 0 8px 24px rgba(0, 0, 0, 0.4);
+    --shadow-strong: 0 16px 48px rgba(0, 0, 0, 0.6);
+    --shadow-hover: var(--shadow-medium);
+  }
+}
+
+/* Reset & base */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 100%; /* mobile-first base */
+  font-family: var(--font-ui);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  height: 100%;
+  touch-action: pan-y pinch-zoom;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  height: auto;
+  width: 100%;
+  margin: 0;
+  padding: var(--space-4);
+  font-size: 1.05rem;
+  line-height: 1.7;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-weight: 400;
+  box-sizing: border-box;
+  /* No overflow/overscroll on body: html already clips x (see below); a scrollable body
+     becomes a nested scroller that swallows touch drags on mobile. */
+  touch-action: pan-y pinch-zoom;
+  position: relative;
+}
+
+/* UI elements */
+.btn, .nav, .controls, .site-header, .site-footer, input, select, button {
+  font-family: var(--font-ui);
+}
+
+/* Liturgical / verse text */
+.english-text, .liturgical, .verse-text {
+  font-family: var(--font-liturgical);
+  font-size: var(--fs-scale-md);
+  line-height: 1.45;
+}
+
+/* Headings */
+h1 { font-size: var(--fs-scale-xl); }
+h2 { font-size: var(--fs-scale-lg); }
+h3 { font-size: var(--fs-scale-md); }
+
+/* Ensure container is left-aligned and prevents horizontal overflow */
+/* Expand container to fill body width, allow content to stretch gracefully */
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: 100%;
+  max-width: var(--max-content-width);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--space-4);
+  padding-right: var(--space-4);
+  box-sizing: border-box;
+  touch-action: pan-y pinch-zoom;
+  position: static;
+  /* Glassmorphism lined paper effect (synced with .parallax-bg) */
+  background: linear-gradient(180deg, rgba(255,255,255,0.82), rgba(241,241,241,0.92));
+  /* Subtle lined-paper: thinner and lower-opacity to reduce abrupt appearance */
+  background-image:
+    linear-gradient(rgba(0,0,0,0.04) 0.04em, transparent 0.04em);
+  background-size: 100% 30px;
+  background-position: 0 0;
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.18);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-radius: 16px;
+  border: 1px solid rgba(0,0,0,0.04);
+  transition: background 0.3s, background-image 0.3s, max-width 320ms cubic-bezier(.16,.84,.3,1), margin 320ms cubic-bezier(.16,.84,.3,1);
+}
+
+@media (prefers-color-scheme: dark) {
+  .container {
+    background: linear-gradient(180deg, rgba(35,36,42,0.96), rgba(15,23,36,0.98));
+    /* Thinner, gentler lines for dark mode */
+    background-image:
+      linear-gradient(rgba(255,255,255,0.035) 0.03em, transparent 0.03em);
+    background-size: 100% 28px;
+    background-position: 0 0;
+    box-shadow: 0 8px 32px 0 rgba(0,0,0,0.32);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-radius: 16px;
+    border: 1px solid rgba(255,255,255,0.06);
+    transition: background 0.3s, background-image 0.3s, max-width 320ms cubic-bezier(.16,.84,.3,1), margin 320ms cubic-bezier(.16,.84,.3,1);
+  }
+}
+
+/* Desktop 2-column layout: lectionary (left) + content (right)
+   Mobile-first: stacked by default; add .layout-lectionary to activate grid */
+@media (min-width: 900px) {
+  /* Prefer scoping to .layout-lectionary to avoid changing global .container layout */
+  .container.layout-lectionary,
+  .layout-lectionary > .container {
+    display: grid;
+    grid-template-columns: var(--lectionary-width) 1fr;
+    gap: var(--layout-gap);
+    align-items: start;
+  }
+
+  /* Subtle divider between columns (low-contrast by default) */
+  .container.layout-lectionary > *:first-child {
+    border-right: 1px solid rgba(0, 0, 0, 0.06);
+    padding-right: calc(var(--layout-gap) / 2);
+  }
+
+  .container.layout-lectionary > *:last-child {
+    padding-left: calc(var(--layout-gap) / 2);
+  }
+
+  /* High contrast fallback: use defined border token */
+  @media (prefers-contrast: high) {
+/* Toggleable full-viewport / widescreen layout
+   - Add `layout-fullwidth` class to <body> to enable edge-to-edge container on desktop.
+   - Keeps grid columns intact while expanding container to viewport width.
+   - Use server-side or JS to toggle: document.body.classList.add('layout-fullwidth')
+*/
+body.layout-fullwidth .container,
+body.layout-fullwidth .container.layout-lectionary,
+.container.layout-lectionary.layout-fullwidth {
+  width: 100vw;
+  max-width: none;
+  /* center the full-bleed container while respecting viewport */
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+  /* preserve horizontal padding for content */
+  padding-left: var(--space-4);
+  padding-right: var(--space-4);
+  box-sizing: border-box;
+}
+    .container.layout-lectionary > *:first-child {
+      border-right-color: var(--border-primary);
+    }
+  }
+}
+
+/* Mobile stacked fallback (explicit spacing & removal of divider) */
+@media (max-width: calc(900px - 1px)) {
+  .container.layout-lectionary,
+  .layout-lectionary > .container {
+    display: block;
+  }
+
+  .container.layout-lectionary > * {
+    margin-bottom: var(--space-6);
+    border-right: none;
+    padding-right: 0;
+    padding-left: 0;
+  }
+}
+/* Stretch verse container horizontally */
+.verse-container {
+  width: 100%;
+  max-width: none;
+  margin-left: 0;
+  margin-right: 0;
+  box-sizing: border-box;
+}
+
+/* Header */
+/* Liturgical Glass / Stained-Glass Header (dark-mode aware, reduced height) */
+.header-liturgical {
+  --glass-opacity: 0.78;
+  /* reduced height: removed 1/3 */
+  min-height: 214px;   /* ~320 * 2/3 */
+  max-height: 267px;   /* ~400 * 2/3 */
+  height: 227px;       /* ~340 * 2/3 */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  /* translucent burgundy base to suggest stained glass while keeping depth */
+  background:
+    linear-gradient(180deg, rgba(139,26,26,0.72) 0%, rgba(106,16,16,0.64) 60%),
+    url("data:image/svg+xml;utf8,<svg width='120' height='120' xmlns='http://www.w3.org/2000/svg'><filter id='n' x='0' y='0'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' result='t'/><feColorMatrix type='saturate' values='0.18'/><feComponentTransfer><feFuncA type='table' tableValues='0 0.06 0.09 0.06 0'/></feComponentTransfer></filter><rect width='120' height='120' fill='transparent'/><rect width='120' height='120' filter='url(%23n)'/></svg>");
+  background-blend-mode: overlay, normal;
+  background-size: cover, 220px 220px;
+  background-repeat: no-repeat, repeat;
+  color: #fff;
+  border-radius: 1.5rem;
+  margin-bottom: 16px; /* slightly reduced spacing with smaller header */
+  /* softened shadow to read as elevated glass */
+  box-shadow: 0 8px 26px rgba(0,0,0,0.28), inset 0 1px 0 rgba(255,255,255,0.02);
+  overflow: hidden;
+  box-sizing: border-box;
+  border: 1px solid rgba(212,175,55,0.12);
+  /* glass effect */
+  backdrop-filter: blur(6px) saturate(1.08);
+  -webkit-backdrop-filter: blur(6px) saturate(1.08);
+  /* preserve stacking so pseudo-element overlays sit beneath content */
+  isolation: isolate;
+}
+
+/* Stained-glass overlay: subtle coloured panes + soft mosaic texture */
+.header-liturgical::before{
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  /* layered radial gradients to emulate panes of coloured glass */
+  background-image:
+    radial-gradient( circle at 20% 25%, rgba(212,175,55,0.06) 0%, rgba(212,175,55,0.04) 20%, transparent 40% ),
+    radial-gradient( circle at 80% 30%, rgba(233,215,161,0.06) 0%, rgba(233,215,161,0.03) 18%, transparent 38% ),
+    radial-gradient( circle at 50% 70%, rgba(169,50,50,0.06) 0%, rgba(169,50,50,0.04) 22%, transparent 44% ),
+    linear-gradient(180deg, rgba(0,0,0,0.02), rgba(255,255,255,0.02));
+  background-blend-mode: overlay, overlay, overlay, normal;
+  mix-blend-mode: overlay;
+  opacity: 1;
+  transition: opacity 220ms var(--interaction-ease);
+}
+
+/* Fine glass 'lead' seams: hairline network using SVG data-uri for crispness */
+.header-liturgical::after{
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='320' height='160' viewBox='0 0 320 160'><g fill='none' stroke='%23000000' stroke-opacity='0.06' stroke-width='1'><path d='M0 30 Q40 0 80 20 T160 20 T240 20 T320 20'/><path d='M0 80 Q40 110 80 90 T160 90 T240 90 T320 90'/><path d='M40 0 L40 160 M120 0 L120 160 M200 0 L200 160 M280 0 L280 160'/></g></svg>");
+  background-repeat: repeat;
+  background-size: 320px 160px;
+  opacity: 0.45;
+  mix-blend-mode: multiply;
+}
+
+/* Ensure header children (cross, title, waves) sit above overlays */
+.header-liturgical > * {
+  position: relative;
+  z-index: 3;
+}
+
+/* Layout wrapper inside header for horizontal alignment of cross and title */
+.header-liturgical .header-inner {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  width: 100%;
+  max-width: 1100px;
+  padding: 0 18px;
+  box-sizing: border-box;
+}
+
+/* Title wrap holds title, subtitle and year stacked vertically and left-aligned */
+.header-liturgical .header-title-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0.2rem;
+}
+
+/* Dark mode variant (supports both OS prefs and JS-toggled .theme-dark) */
+@media (prefers-color-scheme: dark) {
+  .header-liturgical {
+    background:
+      linear-gradient(180deg, rgba(56,8,8,0.62) 0%, rgba(24,4,4,0.58) 70%),
+      url("data:image/svg+xml;utf8,<svg width='120' height='120' xmlns='http://www.w3.org/2000/svg'><filter id='n' x='0' y='0'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='1' result='t'/><feColorMatrix type='saturate' values='0.06'/><feComponentTransfer><feFuncA type='table' tableValues='0 0.04 0.06 0.04 0'/></feComponentTransfer></filter><rect width='120' height='120' fill='transparent'/><rect width='120' height='120' filter='url(%23n)'/></svg>");
+    background-blend-mode: overlay, normal;
+    border: 1px solid rgba(212,175,55,0.08);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.6);
+    backdrop-filter: blur(8px) saturate(0.9);
+    -webkit-backdrop-filter: blur(8px) saturate(0.9);
+  }
+  .header-liturgical::before {
+    /* darker, more muted pane highlights for legibility */
+    background-image:
+      radial-gradient( circle at 20% 25%, rgba(212,175,55,0.04) 0%, rgba(212,175,55,0.02) 20%, transparent 40% ),
+      radial-gradient( circle at 80% 30%, rgba(233,215,161,0.04) 0%, rgba(233,215,161,0.01) 18%, transparent 38% ),
+      radial-gradient( circle at 50% 70%, rgba(120,30,30,0.04) 0%, rgba(120,30,30,0.02) 22%, transparent 44% ),
+      linear-gradient(180deg, rgba(0,0,0,0.06), rgba(255,255,255,0.0));
+    opacity: 0.95;
+  }
+  .header-liturgical::after {
+    opacity: 0.32;
+    filter: brightness(0.85);
+  }
+}
+
+/* JS-theme toggled dark mode */
+body.theme-dark .header-liturgical {
+  background:
+    linear-gradient(180deg, rgba(56,8,8,0.62) 0%, rgba(24,4,4,0.58) 70%),
+    url("data:image/svg+xml;utf8,<svg width='120' height='120' xmlns='http://www.w3.org/2000/svg'><filter id='n' x='0' y='0'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='1' result='t'/><feColorMatrix type='saturate' values='0.06'/><feComponentTransfer><feFuncA type='table' tableValues='0 0.04 0.06 0.04 0'/></feComponentTransfer></filter><rect width='120' height='120' fill='transparent'/><rect width='120' height='120' filter='url(%23n)'/></svg>");
+  background-blend-mode: overlay, normal;
+  border: 1px solid rgba(212,175,55,0.08);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.6);
+  backdrop-filter: blur(8px) saturate(0.9);
+  -webkit-backdrop-filter: blur(8px) saturate(0.9);
+}
+
+.header-liturgical .header-cross {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+}
+
+.header-liturgical .header-cross svg {
+  width: auto;
+  height: 48px; /* reduced cross height inside header */
+  display: block;
+  fill: #D4AF37;
+  stroke: #D4AF37;
+  stroke-width: 2.5;
+  filter: drop-shadow(0 2px 8px #7a5b1c88);
+}
+
+.header-liturgical .header-title {
+  font-family: var(--font-liturgical);
+  font-weight: 700;
+  font-size: 1.85rem;
+  letter-spacing: -0.03em;
+  color: #fff8e1;
+  text-shadow: 0 2px 12px #6a1010cc;
+  text-align: left;
+  margin: 0 0 0.25rem 0;
+}
+
+.header-liturgical .header-subtitle {
+  opacity: 0.96;
+  font-size: 1.18rem;
+  font-weight: 500;
+  color: #f7e7b6;
+  text-align: center;
+  margin-bottom: 0.5rem;
+}
+
+.header-liturgical .header-waves {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 54px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.header-liturgical .header-waves svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+@media (max-width: 768px) {
+  .header-liturgical {
+    min-height: 220px;
+    height: 240px;
+    padding: 1.2rem 0.5rem;
+  }
+  .header-liturgical .header-title {
+    font-size: 1.3rem;
+  }
+  .header-liturgical .header-cross svg {
+    width: 44px;
+    height: 44px;
+  }
+  .header-liturgical .header-waves {
+    height: 32px;
+  }
+}
+
+header h1 {
+  font-weight: 500;
+  font-size: 1.8rem;
+  letter-spacing: -0.025em;
+}
+
+/* stabilise bilingual title line-height to avoid 1–2px rendering variance in visual tests */
+.title-en, .title-mi { line-height: 1.2; }
+.bilingual-title { line-height: 1.2; }
+
+.subtitle {
+  opacity: 0.9;
+}
+
+/* Controls - Mobile-first responsive design */
+.controls {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  align-items: stretch;
+  background: var(--bg-card);
+  padding: var(--space-2);
+  border-radius: 0.75rem;
+  border: 1px solid var(--border-primary);
+  margin-bottom: 16px;
+  box-sizing: border-box;
+}
+
+.controls label {
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin-bottom: var(--space-1);
+  display: block;
+}
+
+.controls input,
+.controls select {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Touch target minimums (44px) for interactive elements */
+button,
+input[type="button"],
+input[type="submit"],
+input[type="reset"],
+input[type="date"],
+select,
+a[href],
+[role="button"],
+[onclick],
+[tabindex]:not([tabindex="-1"]) {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+.reading-text {
+  padding: var(--space-2) var(--space-3);
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--space-2);
+}
+
+/* Secondary action button adjacent to a reading reference.
+   - Keeps existing .btn / .btn--secondary styles for visual consistency.
+   - Provides a compact touch-friendly target while respecting the global 44px minimum.
+   - Uses data-reading-action (set in JS) as the hook; does not change existing .reading-text behaviour.
+*/
+.reading-action {
+  margin-left: var(--space-2);
+  padding: 0.4rem 0.6rem;
+  min-height: 44px;
+  min-width: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.35rem;
+  font-size: 0.95rem;
+  line-height: 1;
+  /* Inherit button visual tokens; keep it subtle next to reading text */
+  background: var(--btn-secondary-bg);
+  color: var(--text-primary);
+  border: 1px solid var(--border-primary);
+  cursor: pointer;
+}
+.reading-action:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--bg-accent) 22%, transparent);
+}
+
+.colour-indicator {
+  min-width: 44px;
+  min-height: 44px;
+  width: var(--space-12);
+  height: var(--space-12);
+}
+
+.controls > * {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Loader SVG Spinner */
+.spinner {
+  width: 100px;
+  height: 100px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto var(--space-2);
+}
+.loader-svg {
+  width: 40px;
+  height: 40px;
+  display: block;
+}
+.loader-bg {
+  stroke: #e5e7eb;
+  stroke-width: 4;
+  fill: none;
+}
+.loader-arc {
+  stroke: #D4AF37;
+  stroke-width: 4;
+  fill: none;
+  stroke-linecap: round;
+  stroke-dasharray: 80;
+  stroke-dashoffset: 60;
+  animation: loader-arc-spin 1.2s ease-in-out infinite;
+}
+.loader-dot {
+  fill: #D4AF37;
+  transform-origin: 20px 20px;
+  animation: loader-dot-spin 1.2s linear infinite;
+}
+@keyframes loader-arc-spin {
+  0% {
+    stroke-dashoffset: 80;
+    transform: rotate(0deg);
+  }
+  50% {
+    stroke-dashoffset: 20;
+    transform: rotate(45deg);
+  }
+  100% {
+    stroke-dashoffset: 80;
+    transform: rotate(360deg);
+  }
+}
+@keyframes loader-dot-spin {
+  0% {
+    transform: rotate(0deg) translate(0, -16px);
+  }
+  100% {
+    transform: rotate(360deg) translate(0, -16px);
+  }
+}
+
+/* Date inputs: keep generic styling; provide a CSS-only glyph for the primary #date-picker */
+input[type='date'] {
+  padding: var(--space-2);
+  border: 1px solid var(--border-primary);
+  border-radius: 0.35rem;
+  background: var(--bg-card);
+  color: var(--text-primary);
+}
+input, select {
+  box-shadow: inset 0 1px 2px rgba(0,0,0,0.05);
+  border-bottom: 1px solid rgba(0,0,0,0.1);
+}
+
+/* Dedicated CSS for the main date picker — keep native indicator visible & interactive.
+   Light mode: native (dark) glyph. Dark mode: native glyph shown as white via filter. */
+input#date-picker {
+  background: var(--bg-card);
+  color: var(--text-primary); /* dark text in light mode */
+  padding-right: 1.75rem; /* reserve space for native indicator */
+  border: 1px solid var(--border-primary);
+  border-radius: 6px;
+  box-sizing: border-box;
+  -webkit-appearance: textfield;
+  appearance: textfield;
+}
+
+/* Light mode: ensure native calendar indicator is visible and retains its default (dark) appearance */
+input#date-picker::-webkit-calendar-picker-indicator {
+  display: inline-block;
+  -webkit-appearance: auto;
+  appearance: auto;
+  pointer-events: auto;
+  filter: none !important;       /* keep native (dark) glyph color */
+  -webkit-filter: none !important;
+  opacity: 1 !important;
+}
+
+/* Firefox fallback */
+input#date-picker::-moz-focus-inner {
+  border: 0;
+}
+
+/* Dark mode: make the native indicator appear light/white for contrast */
+@media (prefers-color-scheme: dark) {
+  input#date-picker {
+    background: var(--bg-card);
+    color: var(--text-primary);
+    padding-right: 1.75rem; /* a touch more space for some UAs */
+  }
+  input#date-picker:focus {
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--text-accent) 18%, transparent);
+  }
+  input#date-picker::-webkit-calendar-picker-indicator {
+    display: inline-block !important;
+    -webkit-appearance: auto !important;
+    appearance: auto !important;
+    pointer-events: auto !important;
+    /* invert + boost brightness so native glyph appears white on dark backgrounds */
+    filter: invert(1) brightness(1.6) saturate(0.9) !important;
+    -webkit-filter: invert(1) brightness(1.6) saturate(0.9) !important;
+    opacity: 1 !important;
+  }
+}
+
+/* Also support the JS-toggleable theme class */
+body.theme-dark input#date-picker::-webkit-calendar-picker-indicator {
+  display: inline-block !important;
+  -webkit-appearance: auto !important;
+  appearance: auto !important;
+  pointer-events: auto !important;
+  filter: invert(1) brightness(1.6) saturate(0.9) !important;
+  -webkit-filter: invert(1) brightness(1.6) saturate(0.9) !important;
+  opacity: 1 !important;
+}
+
+@media (prefers-color-scheme: dark) {
+  /* Dark mode: keep native calendar indicator interactive and increase contrast.
+     Use a stronger filter so the native glyph appears clearly white on dark backgrounds.
+     Do not override the input appearance — let the UA control the native indicator. */
+  input#date-picker {
+    color: var(--text-primary) !important;
+    background-color: var(--bg-card) !important;
+    background-repeat: no-repeat !important;
+    background-position: right 10px center !important;
+    background-size: 18px 18px !important;
+    padding-right: 1.5rem !important; /* reserve space for native indicator */
+    /* Keep UA appearance so native picker remains interactive */
+    cursor: text !important;
+    border: 1px solid rgba(230,238,248,0.06) !important;
+    box-shadow: none !important;
+    border-radius: 6px !important;
+  }
+
+  /* Keep native picker indicator visible and interactive; make it appear bright white for contrast */
+  input#date-picker::-webkit-calendar-picker-indicator {
+    display: inline-block !important;
+    -webkit-appearance: auto !important;
+    appearance: auto !important;
+    pointer-events: auto !important;
+    /* stronger invert + brightness so native glyph appears white on dark backgrounds */
+    filter: invert(1) brightness(1.6) saturate(0.9) !important;
+    -webkit-filter: invert(1) brightness(1.6) saturate(0.9) !important;
+    opacity: 1 !important;
+  }
+
+  input#date-picker::-moz-focus-inner {
+    border: 0 !important;
+  }
+
+  input#date-picker::placeholder {
+    color: var(--text-secondary) !important;
+  }
+}
+
+/* When JS toggles .theme-dark on the body, keep native indicator and avoid injected glyph */
+body.theme-dark input[type="date"] {
+  color: var(--text-primary) !important;
+  background-color: var(--bg-card) !important;
+  padding-right: 1rem !important;
+  -webkit-appearance: textfield !important;
+  appearance: textfield !important;
+  cursor: text !important;
+  border: 1px solid rgba(230,238,248,0.06) !important;
+  box-shadow: none !important;
+  border-radius: 6px !important;
+  background-position-x: calc(100% - 10px) !important;
+  background-position-y: center !important;
+}
+
+body.theme-dark input[type="date"]::-webkit-calendar-picker-indicator {
+  display: inline-block !important;
+  -webkit-appearance: auto !important;
+  appearance: auto !important;
+  pointer-events: auto !important;
+  /* ensure indicator appears bright white in the JS-toggled theme-dark state too */
+  /* ensure indicator appears light/white in the JS-toggled theme-dark state too */
+  filter: invert(1) brightness(1.6) saturate(0.9) !important;
+  -webkit-filter: invert(1) brightness(1.6) saturate(0.9) !important;
+  opacity: 0.98 !important;
+}
+
+body.theme-dark input[type="date"]::-moz-focus-inner {
+  border: 0 !important;
+}
+
+body.theme-dark input[type="date"]::placeholder {
+  color: var(--text-secondary) !important;
+}
+
+.btn {
+  padding: 0.75rem 2rem;
+  border-radius: 1.5rem;
+  background: rgba(255,255,255,0.18);
+  box-shadow: 0 8px 32px 0 rgba(31,38,135,0.18);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255,255,255,0.28);
+  color: #23242a;
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  transition: background 0.3s, color 0.3s, box-shadow 0.3s;
+  min-height: 44px;
+}
+
+/* Targeted buttons: ensure sufficient contrast for #load-today, #prev-day, #next-day without changing layout */
+#load-today,
+#prev-day,
+#next-day {
+  background: rgb(189, 191, 194);
+  color: var(--text-primary);
+  border: none;
+  padding: var(--space-2) var(--space-3);
+}
+
+@media (prefers-color-scheme: dark) {
+  .btn, .btn-primary {
+    background: rgba(35,36,42,0.32);
+    color: #e6eef8;
+    border: 1px solid rgba(200,200,255,0.18);
+  }
+  .btn:hover, .btn:focus,
+  .btn-primary:hover, .btn-primary:focus {
+    background: rgba(35,36,42,0.48);
+    color: #8fbfff;
+    box-shadow: 0 12px 40px 0 rgba(31,38,135,0.22);
+    outline: none;
+  }
+  .btn--secondary, .btn-secondary {
+    background: rgba(35,36,42,0.18);
+    color: #e6eef8;
+    border: 1px solid rgba(200,200,255,0.12);
+  }
+  .btn--secondary:hover, .btn--secondary:focus,
+  .btn-secondary:hover, .btn-secondary:focus {
+    background: rgba(35,36,42,0.32);
+    color: #8fbfff;
+    box-shadow: 0 12px 40px 0 rgba(31,38,135,0.18);
+    outline: none;
+  }
+}
+#load-today button:hover,
+#prev-day button:hover,
+#next-day button:hover,
+#load-today button:focus,
+#prev-day button:focus,
+#next-day button:focus {
+  filter: brightness(0.95);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(139,92,246,0.12);
+  transition: box-shadow 180ms ease;
+}
+
+.btn:hover, .btn:focus {
+  background: rgba(255,255,255,0.32);
+  color: #4f46e5;
+  box-shadow: 0 12px 40px 0 rgba(31,38,135,0.22);
+  outline: none;
+}
+
+/* Disabled state that integrates with existing .btn styles:
+   - greys out the button with reduced opacity
+   - sets cursor to not-allowed
+   - adjusts background color to grey
+   - prevents pointer interactions */
+.btn-disabled,
+.btn:disabled,
+.btn[disabled] {
+  opacity: 0.66;
+  cursor: not-allowed;
+  background: var(--color-neutral-300);
+  color: var(--muted-base);
+  text-shadow: 0 1px 1px rgba(0,0,0,0.35);
+  pointer-events: none;
+}
+
+/* ARIA / faux-disabled: use --muted-base by default, allow pointer events so hover can show --muted-hover
+ - --muted-base (rgba(255,255,255,0.70)) ≈ 11.4:1 vs #1b1f34
+ - --muted-hover (rgba(255,255,255,0.55)) ≈ 8.3:1 vs #1b1f34
+*/
+.btn[aria-disabled="true"] {
+  color: var(--muted-base);
+  cursor: not-allowed;
+  text-shadow: 0 1px 1px rgba(0,0,0,0.35);
+  pointer-events: auto; /* allow :hover to display --muted-hover */
+}
+
+.btn[aria-disabled="true"]:hover {
+  color: var(--muted-hover);
+}
+
+.btn-primary {
+  background: rgba(255,255,255,0.18);
+  color: #23242a;
+  border: 1px solid rgba(255,255,255,0.28);
+}
+.btn-primary:hover, .btn-primary:focus {
+  background: rgba(255,255,255,0.32);
+  color: #4f46e5;
+  box-shadow: 0 12px 40px 0 rgba(31,38,135,0.22);
+  outline: none;
+}
+
+.btn--secondary, .btn-secondary {
+  background: rgba(255,255,255,0.08);
+  color: #23242a;
+  border: 1px solid rgba(255,255,255,0.18);
+}
+.btn--secondary:hover, .btn--secondary:focus,
+.btn-secondary:hover, .btn-secondary:focus {
+  background: rgba(255,255,255,0.18);
+  color: #4f46e5;
+  box-shadow: 0 12px 40px 0 rgba(31,38,135,0.18);
+  outline: none;
+}
+
+/* Secondary button background (subtle uplift for readability against dark page bg) */
+.btn--secondary {
+  background: var(--btn-secondary-bg);
+  color: var(--text-inverse);
+  border: 0;
+}
+.btn--secondary:hover {
+  background: rgba(255,255,255,0.12);
+}
+
+/* Bible version select: ensure selected text/background and option legibility */
+#bible-version-select,
+#bible-version-select:focus {
+  background: var(--bg-card);
+  color: var(--text-primary);
+  border: 1px solid var(--border-primary);
+  -webkit-appearance: none;
+  appearance: none;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+#bible-version-select option {
+  background: var(--bg-card);
+  color: var(--text-primary);
+}
+
+/* Shimmer button (apply .btn-shimmer beside existing .btn)
+   - Lightweight, GPU-friendly, respects reduced-motion and high-contrast prefs */
+.btn-shimmer{
+  position: relative;
+  overflow: hidden;
+  isolation: isolate; /* ensure pseudo-element doesn't bleed */
+}
+
+/* shimmer stripe via pseudo-element */
+.btn-shimmer::before{
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -40%;
+  width: 60%;
+  height: 200%;
+  background: linear-gradient(var(--shimmer-angle), transparent 0%, rgba(255,255,255,0.02) 40%, var(--shimmer-color) 50%, rgba(255,255,255,0.02) 60%, transparent 100%);
+  transform: translate3d(-100%,0,0) rotate(-12deg);
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+
+/* animate shimmer (opt-in via .animate so JS/markup can toggle) */
+.btn-shimmer.animate::before{
+  animation: btn-shimmer var(--shimmer-duration) var(--shimmer-ease) infinite;
+}
+
+@keyframes btn-shimmer{
+  0% { transform: translate3d(-110%,0,0) rotate(-12deg); opacity: 0.6; }
+  50% { transform: translate3d(30%,0,0) rotate(-12deg); opacity: 1; }
+  100% { transform: translate3d(110%,0,0) rotate(-12deg); opacity: 0.0; }
+}
+
+/* Reduced motion: no animation, subtle static highlight */
+@media (prefers-reduced-motion: reduce){
+  .btn-shimmer::before,
+  .btn-shimmer.animate::before {
+    animation: none !important;
+    transform: none !important;
+    opacity: 0.15 !important;
+    background: linear-gradient(var(--shimmer-angle), transparent 0%, rgba(255,255,255,0.02) 40%, var(--shimmer-color) 50%, rgba(255,255,255,0.02) 60%, transparent 100%);
+  }
+}
+
+/* High-contrast fallback */
+@media (prefers-contrast: high){
+  :root { --shimmer-color: rgba(255,255,255,0.35); }
+  .btn-shimmer::before { opacity: 0.85; }
+}
+
+.actions {
+  width: 100%;
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+  justify-content: stretch;
+}
+
+.btn-deemphasized {
+  opacity: 0.84;
+  font-weight: 500;
+}
+
+.btn-deemphasized:hover,
+.btn-deemphasized:focus {
+  opacity: 1;
+}
+
+/* Content and day cards */
+.content-area {
+  margin-top: var(--space-4);
+  overflow-y: visible;
+  touch-action: pan-y;
+}
+
+/* Opt-in glassmorphism: use .card--glass on cards
+   (compatible with .verse-card.card--glass, .day-card.card--glass) */
+.card--glass,
+.verse-card.card--glass,
+.day-card.card--glass {
+  position: relative;
+  background: var(--glass-bg);
+  border: 1px solid rgba(255,255,255,0.06);
+  box-shadow: var(--glass-elevation);
+  border-radius: 8px;
+  overflow: hidden;
+  transition: background 240ms cubic-bezier(.16,.84,.3,1), box-shadow 240ms cubic-bezier(.16,.84,.3,1);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* Prefer real backdrop-filter when supported */
+@supports ((-webkit-backdrop-filter: blur(0)) or (backdrop-filter: blur(0))) {
+  .card--glass,
+  .verse-card.card--glass,
+  .day-card.card--glass {
+    background: linear-gradient(180deg, rgba(255,255,255,0.42), rgba(255,255,255,0.30));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    backdrop-filter: blur(var(--glass-blur));
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 6px 18px rgba(10,10,10,0.06);
+  }
+
+  /* subtle inner highlight via pseudo-element to control edge contrast */
+  .card--glass::before {
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.02));
+    mix-blend-mode: normal;
+    opacity: 1;
+  }
+}
+
+/* Dark-mode glassmorphism variants (backdrop-aware) */
+@supports ((-webkit-backdrop-filter: blur(0)) or (backdrop-filter: blur(0))) {
+  @media (prefers-color-scheme: dark) {
+    .card--glass,
+    .verse-card.card--glass,
+    .day-card.card--glass {
+      background: linear-gradient(180deg, rgba(15,23,36,0.65), rgba(15,23,36,0.50));
+      -webkit-backdrop-filter: blur(var(--glass-blur));
+      backdrop-filter: blur(var(--glass-blur));
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-elevation);
+    }
+
+    .card--glass::before {
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.06));
+      mix-blend-mode: overlay;
+      opacity: 0.9;
+    }
+  }
+}
+
+/* Fallback for browsers without backdrop-filter (keeps legible contrast) */
+@supports not ((-webkit-backdrop-filter: blur(0)) or (backdrop-filter: blur(0))) {
+  /* Adaptive opaque fallback that respects light/dark themes */
+  .card--glass,
+  .verse-card.card--glass,
+  .day-card.card--glass {
+    background: color-mix(in srgb, var(--bg-card) 86%, transparent);
+    border: 1px solid color-mix(in srgb, var(--border-primary) 70%, transparent);
+    box-shadow: 0 8px 22px rgba(0,0,0,0.08);
+  }
+}
+
+/* Respect reduced motion: avoid heavy transitions that might jank */
+@media (prefers-reduced-motion: reduce) {
+  .card--glass { transition: none !important; }
+}
+
+/* High-contrast mode: increase border and remove translucency */
+@media (prefers-contrast: high) {
+  .card--glass {
+    background: #fff;
+    border: 1px solid var(--border-primary, #000);
+    box-shadow: none;
+  }
+}
+
+/* Print: remove glass effects for clear B/W printing */
+@media print {
+  .card--glass,
+  .verse-card.card--glass,
+  .day-card.card--glass {
+    background: #fff !important;
+    border: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    box-shadow: none !important;
+    color: #000 !important;
+  }
+}
+
+/* Cards are left-aligned, never overflow right edge, wrap/truncate long content */
+.day-card {
+    width: 100%;
+    background: var(--bg-card);
+    padding: 16px;
+    border-radius: 0.75rem;
+    box-shadow: var(--shadow-medium);
+    /* Remove static border-left, replaced by ::before */
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    box-sizing: border-box;
+    word-break: break-word;
+    overflow-x: auto;
+    margin-right: 0;
+    position: relative;
+}
+
+/* Vertical colour bar using dynamic JS-set variable */
+.day-card::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 6px;
+    border-radius: 6px 0 0 6px;
+    background-color: var(--side-indicator-color, #00ff00);
+    transition: background-color 0.3s cubic-bezier(.16,.84,.3,1);
+    z-index: 1;
+}
+
+/* Sections left-aligned, responsive, prevent overflow */
+.readings-section {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: 100%;
+  gap: 12px;
+  margin-top: 1rem;
+  box-sizing: border-box;
+  overflow-x: auto;
+  opacity: 0.95;
+}
+
+.reading-item {
+  display: flex;
+  gap: var(--space-2);
+  align-items: flex-start;
+  opacity: 0.95;
+}
+
+.reading-text {
+  color: var(--text-accent);
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  transition: all 0.2s ease;
+  padding: calc(var(--space-1) / 2) var(--space-1);
+  border-radius: 0.2rem;
+}
+.reading-text a,
+.reading-text a:link,
+.reading-text a:visited {
+  /* enforce accessible link color inside reading-text containers */
+  color: var(--text-accent);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+}
+
+.reading-text:hover,
+.reading-text:focus {
+  background: var(--color-info-light);
+  text-decoration-color: var(--text-accent);
+  outline: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  .reading-text:hover,
+  .reading-text:focus {
+    background: var(--color-neutral-700);
+  }
+}
+
+.reading-text:focus {
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.4);
+}
+
+.reading-text:active {
+  background: var(--bg-tertiary);
+  transform: scale(var(--active-scale));
+  transition-duration: 50ms;
+}
+
+.reading-text.is-active-reference {
+  background: color-mix(in srgb, var(--color-info-light) 70%, var(--bg-card));
+  text-decoration-color: var(--text-accent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text-accent) 30%, transparent);
+}
+
+.verse-context {
+  margin: 0 0 var(--space-2) 0;
+  color: var(--text-secondary);
+  font-size: var(--fs-scale-xs);
+}
+
+/* Variants and header for day card */
+.day-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
+}
+
+.day-card.violet {
+  border-left-color: var(--liturgical-violet);
+}
+
+.day-card.white {
+  border-left-color: var(--liturgical-white);
+  border-left-width: 6px;
+  border-left-style: solid;
+}
+
+.day-card.red {
+  border-left-color: var(--liturgical-red);
+}
+
+.day-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: var(--space-4);
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+
+.date-info {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.date-large {
+  font-size: 3rem;
+  font-weight: 600;
+  color: var(--text-date);
+  line-height: 1;
+}
+
+.day-details {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.day-name {
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.liturgical-title {
+  font-size: 1.4rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  letter-spacing: -0.025em;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  -webkit-hyphens: auto;
+  hyphens: auto;
+  max-width: 100%;
+}
+
+/* Colour indicator */
+.colour-indicator {
+  width: var(--space-12);
+  height: var(--space-12);
+  border-radius: 50%;
+  border: var(--space-1) solid var(--bg-card);
+  box-shadow: var(--shadow-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  color: var(--text-inverse);
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+  position: relative;      /* allow pseudo-element sheen for premium variants */
+  overflow: hidden;        /* clip sheen */
+  background-size: cover;
+  background-position: center;
+}
+
+.colour-indicator.G {
+  background-image: var(--liturgical-green-gradient);
+  background-color: var(--liturgical-green);
+  background-size: cover;
+  background-position: center;
+}
+
+.colour-indicator.V {
+  background-image: var(--liturgical-violet-gradient);
+  background-color: var(--liturgical-violet);
+  background-size: cover;
+  background-position: center;
+}
+
+.colour-indicator.W {
+  background-image: var(--liturgical-white-gradient);
+  background-color: var(--liturgical-white);
+  color: var(--text-primary);
+  text-shadow: none;
+  background-size: cover;
+  background-position: center;
+}
+
+.colour-indicator.R {
+  background-image: var(--liturgical-red-gradient);
+  background-color: var(--liturgical-red);
+  background-size: cover;
+  background-position: center;
+}
+
+/* Premium sheen overlay for enriched indicators: add .premium to enable */
+.colour-indicator.premium::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(255,255,255,0.12), rgba(255,255,255,0.02));
+  mix-blend-mode: overlay;
+  opacity: 0.85;
+  transform: translateZ(0);
+  transition: opacity 200ms var(--interaction-ease);
+}
+
+@media (prefers-color-scheme: dark) {
+  .colour-indicator.premium::after {
+    background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(0,0,0,0.12));
+    mix-blend-mode: screen;
+    opacity: 0.5;
+  }
+}
+
+/* High-contrast fallback: prefer solid colours and remove overlays */
+@media (prefers-contrast: high) {
+  .colour-indicator {
+    background-image: none !important;
+    background-color: var(--bg-accent) !important;
+    color: var(--text-inverse) !important;
+  }
+  .colour-indicator.premium::after { display: none !important; }
+}
+/* Liturgical colour indicator button */
+.liturgical-colour-indicator {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: var(--space-12);
+  height: var(--space-12);
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 0.35rem;
+  border: 1px solid var(--border-primary);
+  background: var(--bg-card);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: var(--shadow-light);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  overflow: hidden;
+  z-index: 1000;
+}
+
+.liturgical-colour-indicator:hover {
+  opacity: 0.9;
+  transform: scale(1.05);
+}
+
+.liturgical-colour-indicator span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+  color: var(--text-inverse);
+  background-size: cover;
+  background-position: center;
+  flex: 1;
+  width: 100%;
+}
+
+.liturgical-colour-indicator span.W {
+  background-image: var(--liturgical-white-gradient);
+  background-color: var(--liturgical-white);
+  color: var(--text-primary);
+  text-shadow: none;
+}
+
+.liturgical-colour-indicator span.R {
+  background-image: var(--liturgical-red-gradient);
+  background-color: var(--liturgical-red);
+}
+
+.liturgical-colour-indicator span.V {
+  background-image: var(--liturgical-violet-gradient);
+  background-color: var(--liturgical-violet);
+}
+
+.liturgical-colour-indicator span.G {
+  background-image: var(--liturgical-green-gradient);
+  background-color: var(--liturgical-green);
+}
+
+/* Mobile responsiveness */
+@media (max-width: 768px) {
+  .liturgical-colour-indicator {
+    bottom: 15px;
+    right: 15px;
+    width: 44px;
+    height: 44px;
+  }
+}
+
+@media (max-width: 540px) {
+  .liturgical-colour-indicator {
+    bottom: 10px;
+    right: 10px;
+    width: 44px;
+    height: 44px;
+  }
+}
+
+/* Dark mode adjustments */
+@media (prefers-color-scheme: dark) {
+  .liturgical-colour-indicator {
+    border-color: var(--border-primary);
+    background: var(--bg-card);
+  }
+}
+
+/* High contrast fallback */
+@media (prefers-contrast: high) {
+  .liturgical-colour-indicator span {
+    background-image: none !important;
+    background-color: var(--bg-accent) !important;
+    color: var(--text-inverse) !important;
+  }
+  .liturgical-colour-indicator span.W {
+    background-color: var(--bg-card) !important;
+    color: var(--text-primary) !important;
+  }
+}
+
+/* reading group */
+.reading-group {
+  background: var(--bg-secondary);
+  padding: var(--space-4);
+  border-radius: var(--space-3);
+  border: 1px solid var(--border-primary);
+  opacity: 0.95;
+}
+
+.reading-group h3 {
+  color: var(--text-date);
+  margin-bottom: var(--space-4);
+  font-size: 1.2rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  letter-spacing: -0.025em;
+}
+
+.reading-group h3::before {
+  content: '';
+  width: 4px;
+  height: 1.2rem;
+  background: var(--bg-accent);
+  border-radius: calc(var(--space-1) / 2);
+}
+
+.reading-label {
+  font-weight: 500;
+  color: var(--text-accent);
+  min-width: 60px;
+  font-size: 0.9rem;
+}
+
+/* Collect and additional info */
+.collect-section {
+  margin-top: var(--space-4);
+  padding: var(--space-4);
+  background: var(--bg-collect);
+  border-radius: var(--space-3);
+  border: var(--space-1) solid var(--border-primary);
+}
+
+.collect-section h3 {
+  color: var(--text-collect);
+  margin-bottom: var(--space-4);
+  font-size: 1.2rem;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+}
+
+/* Improve readability by making text darker in collect-section */
+.collect-section {
+  color: #333; /* Dark gray for better contrast on yellow background */
+}
+
+@media (prefers-color-scheme: dark) {
+  .collect-section {
+    color: #94a3b8; /* Slightly darker than default for better contrast on dark background */
+  }
+}
+
+/* Month navigation */
+.month-navigation {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-4);
+  margin-bottom: 1rem;
+}
+
+/* Error */
+.error {
+  background: var(--bg-error);
+  color: var(--text-error);
+  padding: var(--space-4);
+  border-radius: var(--space-2);
+  margin: var(--space-4) 0;
+  border: 1px solid var(--border-error);
+}
+
+/* Verse card */
+.verse-card-root {
+  margin-top: var(--space-4);
+  width: 100%;
+  min-height: 60vh;
+  display: flex;
+  flex-direction: column;
+  height: auto;
+  box-sizing: border-box;
+  overflow-y: visible;
+  touch-action: pan-y;
+  background: var(--bg-card);
+  /* Spacious reading area */
+  padding: var(--space-6) var(--space-8);
+  border-radius: var(--space-2);
+  /* Ensure container is visually larger than content */
+  align-items: stretch;
+}
+
+/* Verse cards left-aligned, responsive, prevent overflow */
+.verse-card {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    flex: 1 1 auto;
+    background: var(--bg-card);
+    padding: 16px;
+    border-radius: var(--space-2);
+    box-shadow: var(--shadow-strong);
+    border-left: var(--space-2) solid var(--border-accent);
+    transition: box-shadow 0.2s ease;
+    box-sizing: border-box;
+    word-break: break-word;
+    overflow-x: hidden;
+    margin-right: 0;
+    /* Ensure card grows with content */
+    justify-content: flex-start;
+}
+
+.verse-card.placeholder {
+  border-left-color: var(--border-secondary);
+  box-shadow: var(--shadow-light);
+}
+
+.verse-card h3 {
+  margin: 0 0 var(--space-2) 0;
+  font-size: 1.1rem;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  color: var(--text-primary);
+}
+
+.verse-card .verse-body {
+  line-height: 1.7;
+  color: var(--text-primary);
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  flex: 1 1 auto;
+  width: 100%;
+}
+
+.verse-card .error {
+  background: var(--bg-error);
+  color: var(--text-error);
+  padding: 0.75rem;
+  border-radius: 0.35rem;
+  margin: var(--space-2) 0 0 0;
+  border: 1px solid var(--border-error);
+}
+
+.verse-card .retry-btn {
+  background: var(--bg-accent);
+  color: var(--text-inverse);
+  border: none;
+  padding: var(--space-2) var(--space-4);
+  border-radius: 0.35rem;
+  cursor: pointer;
+  margin-top: var(--space-3);
+  transition: background-color 0.2s ease;
+}
+
+.verse-card .retry-btn:hover {
+  background: var(--color-info-dark);
+}
+
+/* Loading */
+.loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 60px;
+  padding: var(--space-4);
+  text-align: center;
+  color: var(--text-secondary);
+}
+
+/* Faithful Celtic Knot Loader (uiverse.io/Z4drus/cowardly-deer-31) */
+:root {
+  --uib-size: 40px;
+  --uib-color: #D4AF37;
+  --uib-speed: 1.4s;
+  --uib-bg-opacity: 0.1;
+}
+
+.celtic-loader {
+  --uib-size: 100px;
+  --uib-color: #FFD700;
+  --uib-speed: 1.4s;
+  --uib-bg-opacity: 0.1;
+  height: var(--uib-size);
+  width: var(--uib-size);
+  transform-origin: center;
+  overflow: visible;
+}
+
+.car {
+  fill: none;
+  stroke: #FFFF00;
+  stroke-width: 4;
+  stroke-dasharray: 15, 85;
+  stroke-dashoffset: 0;
+  stroke-linecap: round;
+  animation: travel var(--uib-speed) linear infinite;
+  will-change: stroke-dasharray, stroke-dashoffset;
+  transition: stroke 0.5s ease;
+}
+
+.track {
+  stroke: #D4AF37;
+  stroke-width: 4;
+  opacity: 1;
+  transition: stroke 0.5s ease;
+}
+
+@keyframes travel {
+  0% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: -100;
+  }
+}
+
+.spinner circle {
+  stroke: #D4AF37;
+  stroke-width: 4;
+  fill: none;
+  stroke-linecap: round;
+  stroke-dasharray: 80;
+  stroke-dashoffset: 60;
+  animation: spinner-dash 1.2s ease-in-out infinite;
+}
+
+@keyframes spinner-rotate {
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes spinner-dash {
+  0% {
+    stroke-dashoffset: 80;
+  }
+  50% {
+    stroke-dashoffset: 20;
+    transform: rotate(45deg);
+  }
+  100% {
+    stroke-dashoffset: 80;
+    transform: rotate(360deg);
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .controls {
+    padding: var(--space-3);
+    gap: var(--space-3);
+  }
+
+  .actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  :root {
+    --bg-primary: #000000;
+    --bg-card: #000000;
+    --text-primary: #ffffff;
+    --border-primary: #ffffff;
+    --bg-accent: #0000ff;
+    --text-accent: #00ffff;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  /* Accessibility: Remove motion from cultural symbol animations */
+  .celtic-flow,
+  .koru-growth,
+  .sacred-pulse,
+  .cultural-transition,
+  .cultural-transition-loading {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (min-width: 1200px) {
+  .verse-card-root {
+    min-height: 80vh;
+    padding: var(--space-12) var(--space-12);
+  }
+  .verse-card {
+    padding: var(--space-8);
+    font-size: 1.15rem;
+  }
+  .verse-paragraphs {
+    gap: var(--space-6);
+  }
+}
+
+/* Responsive: reduce verse reading padding on small screens */
+@media (max-width: 600px) {
+  .verse-card-root {
+    padding: var(--space-4) var(--space-3);
+  }
+}
+
+@media (min-width: 1600px) {
+  .readings-section {
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  }
+}
+
+@media (min-width: 1000px) {
+  /* Verse card container left-aligned, responsive, prevent overflow */
+  .verse-card-root {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    max-width: 100vw;
+    min-width: 0;
+    gap: 12px;
+    box-sizing: border-box;
+    overflow-x: auto;
+  }
+}
+
+/* Bilingual Typography Enhancement */
+
+/* Māori text styling */
+.te-reo-maori {
+  font-family: 'Noto Sans', Arial, sans-serif;
+  font-weight: 400;
+  font-size: 1.1rem;
+  line-height: 1.7;
+  letter-spacing: 0.01em;
+  color: var(--text-primary);
+  background: none;
+  /* Ensures macronized vowels render correctly */
+  font-feature-settings: "liga", "kern";
+  /* Slight extra spacing for clarity */
+  margin-bottom: var(--space-2);
+}
+
+/* English text styling (Celtic manuscript style) */
+.english-text {
+  font-family: var(--font-liturgical);
+  font-weight: 400;
+  font-size: var(--fs-scale-md);
+  line-height: 1.45;
+  letter-spacing: 0.01em;
+  color: var(--text-primary);
+  background: none;
+  margin-bottom: var(--space-2);
+}
+
+/* Mixed language container */
+.bilingual-container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  align-items: flex-start;
+  padding: var(--space-4);
+  background: var(--bg-secondary);
+  border-radius: var(--space-2);
+  border: 1px solid var(--border-primary);
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  -webkit-hyphens: auto;
+  hyphens: auto;
+}
+
+/* Māori proverb styling */
+.whakataukī {
+  font-family: 'Noto Sans', Arial, sans-serif;
+  font-style: italic;
+  font-size: 1.15rem;
+  line-height: 1.8;
+  color: var(--pounamu-green);
+  background: none;
+  border-left: 4px solid var(--pounamu-green);
+  padding-left: var(--space-3);
+  margin-bottom: var(--space-2);
+  letter-spacing: 0.02em;
+}
+
+/* Māori prayer styling */
+.karakia {
+  font-family: 'Noto Sans', Arial, sans-serif;
+  font-size: 1.12rem;
+  line-height: 1.8;
+  color: var(--maori-black);
+  background: none;
+  border-left: 4px solid var(--maori-kokowai);
+  padding-left: var(--space-3);
+  margin-bottom: var(--space-2);
+  font-style: normal;
+  letter-spacing: 0.01em;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  -webkit-hyphens: auto;
+  hyphens: auto;
+}
+
+/* Responsive adjustments for bilingual typography */
+@media (max-width: 768px) {
+  .bilingual-container {
+    padding: var(--space-2);
+    gap: var(--space-2);
+  }
+  .te-reo-maori,
+  .english-text,
+  .whakataukī,
+  .karakia {
+    font-size: 1rem;
+    line-height: 1.6;
+    padding-left: var(--space-2);
+  }
+}
+
+/* Responsive Bicultural Design Enhancements */
+
+/* Mobile-first scaling for bicultural patterns */
+@media (max-width: 600px) {
+  .celtic-cross {
+    --cross-size: 96px;
+    width: var(--cross-size);
+    height: var(--cross-size);
+    margin: 1rem auto;
+  }
+  .celtic-cross .cross-circle {
+    width: 72px;
+    height: 72px;
+    border-width: 4px;
+  }
+  .celtic-cross .koru-decoration {
+    width: 24px;
+    height: 24px;
+    border-width: 2px;
+  }
+  .poutama-pattern,
+  .tukutuku-panel {
+    min-height: 96px;
+    border-radius: 0.5rem;
+    border-width: 1px;
+    background-size: 24px 24px, 24px 24px, 8px 100%, 100% 8px;
+  }
+  .niho-taniwha-border {
+    padding: 0.75rem;
+  }
+  .niho-taniwha-border::before,
+  .niho-taniwha-border::after {
+    height: 8px;
+    border-radius: 0.25rem;
+    background-size: 8px 8px;
+  }
+}
+
+/* Touch-friendly cultural symbol interactions */
+.celtic-cross,
+.koru-decoration,
+.celtic-flow,
+.koru-growth,
+.sacred-pulse {
+  touch-action: manipulation;
+  min-width: 44px;
+  min-height: 44px;
+  outline: none;
+}
+.celtic-cross:active,
+.koru-decoration:active,
+.celtic-flow:active,
+.koru-growth:active,
+.sacred-pulse:active {
+  box-shadow: 0 0 0 4px var(--celtic-gold);
+  filter: brightness(1.08);
+}
+.celtic-cross:focus,
+.koru-decoration:focus,
+.celtic-flow:focus,
+.koru-growth:focus,
+.sacred-pulse:focus {
+  box-shadow: 0 0 0 4px var(--pounamu-green);
+}
+
+/* Bilingual text wrapping and overflow for small screens */
+@media (max-width: 600px) {
+  .bilingual-container {
+    flex-direction: column;
+    gap: var(--space-1);
+    padding: var(--space-2);
+    word-break: break-word;
+    overflow-wrap: anywhere;
+  }
+  .te-reo-maori,
+  .english-text,
+  .whakataukī,
+  .karakia {
+    font-size: 0.95rem;
+    line-height: 1.5;
+    padding-left: var(--space-1);
+    word-break: break-word;
+    overflow-wrap: anywhere;
+    max-width: 98vw;
+  }
+}
+
+/* Optimize cultural color scheme for displays */
+@media (pointer: coarse), (max-width: 600px) {
+  :root {
+    --celtic-emerald: #43a86a;
+    --celtic-gold: #ffe066;
+    --maori-kokowai: #a0522d;
+    --pounamu-green: #357a54;
+    --pohutukawa-red: #d32f2f;
+    --silver-fern: #4b6e4b;
+  }
+}
+
+/* Maintain authenticity across breakpoints */
+@media (max-width: 400px) {
+  .celtic-cross,
+  .poutama-pattern,
+  .tukutuku-panel,
+  .niho-taniwha-border {
+    border-radius: 0.25rem;
+    min-height: 48px;
+  }
+  .bilingual-container {
+    padding: var(--space-1);
+    gap: 2px;
+  }
+}
+/* Celtic Cross with Māori Elements */
+.celtic-cross {
+  --cross-size: 160px;
+  --cross-color: var(--celtic-emerald);
+  --circle-color: var(--celtic-gold);
+  --koru-color: var(--pounamu-green);
+  position: relative;
+  width: var(--cross-size);
+  height: var(--cross-size);
+  margin: 2rem auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+}
+.celtic-cross::before,
+.celtic-cross::after {
+  content: '';
+  position: absolute;
+  background: var(--cross-color);
+  border-radius: 12px;
+}
+.celtic-cross::before {
+  width: 24px;
+  height: 100%;
+  left: calc(50% - 12px);
+  top: 0;
+  box-shadow: 0 0 0 4px var(--circle-color) inset;
+}
+.celtic-cross::after {
+  height: 24px;
+  width: 100%;
+  top: calc(50% - 12px);
+  left: 0;
+  box-shadow: 0 0 0 4px var(--circle-color) inset;
+}
+.celtic-cross .cross-circle {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 120px;
+  height: 120px;
+  background: radial-gradient(circle at 60% 40%, var(--circle-color) 80%, transparent 100%);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  border: 6px solid var(--celtic-gold);
+  box-shadow: 0 0 0 8px var(--celtic-emerald) inset;
+  z-index: 2;
+}
+.celtic-cross .koru-decoration {
+  position: absolute;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 3px solid var(--koru-color);
+  left: 50%;
+  top: 10%;
+  transform: translate(-50%, 0) rotate(-30deg);
+  background: none;
+  box-shadow: 0 0 0 2px var(--celtic-gold) inset;
+}
+.celtic-cross .koru-decoration.koru2 {
+  top: 80%;
+  transform: translate(-50%, 0) rotate(30deg);
+}
+.celtic-cross .koru-decoration.koru3 {
+  left: 15%;
+  top: 50%;
+  transform: translate(0, -50%) rotate(-60deg);
+}
+.celtic-cross .koru-decoration.koru4 {
+  left: 85%;
+  top: 50%;
+  transform: translate(0, -50%) rotate(60deg);
+}
+
+/* Poutama Pattern (Stairway to Heaven) Background */
+.poutama-pattern {
+  background:
+    repeating-linear-gradient(
+      135deg,
+      var(--maori-kokowai) 0 12px,
+      var(--bg-primary) 12px 24px
+    ),
+    repeating-linear-gradient(
+      45deg,
+      var(--celtic-emerald) 0 12px,
+      transparent 12px 24px
+    );
+  background-size: 48px 48px;
+  min-height: 200px;
+  border-radius: 1rem;
+  border: 2px solid var(--kauri-brown);
+  overflow: hidden;
+  background-attachment: scroll;
+}
+
+/* Niho Taniwha Border (Triangle Teeth Motif) */
+.niho-taniwha-border {
+  position: relative;
+  border: 0;
+  padding: 1.5rem;
+  background: var(--bg-card);
+}
+.niho-taniwha-border::before {
+  content: '';
+  display: block;
+  position: absolute;
+  left: 0; right: 0; top: 0;
+  height: 16px;
+  background: repeating-linear-gradient(
+    to right,
+    var(--pohutukawa-red) 0 8px,
+    transparent 8px 16px
+  );
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+  border-top-left-radius: 0.5rem;
+  border-top-right-radius: 0.5rem;
+}
+.niho-taniwha-border::after {
+  content: '';
+  display: block;
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 16px;
+  background: repeating-linear-gradient(
+    to right,
+    var(--pounamu-green) 0 8px,
+    transparent 8px 16px
+  );
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+  border-bottom-left-radius: 0.5rem;
+  border-bottom-right-radius: 0.5rem;
+}
+
+/* Koru Spiral Decorative Elements */
+.koru-decoration {
+  display: inline-block;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 3px solid var(--pounamu-green);
+  background: radial-gradient(circle at 70% 30%, var(--celtic-gold) 40%, transparent 100%);
+  box-shadow: 0 0 0 2px var(--celtic-emerald) inset;
+  margin: 0.5rem;
+  position: relative;
+}
+.koru-decoration::after {
+  content: '';
+  position: absolute;
+  left: 50%; top: 50%;
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  border: 2px solid var(--celtic-gold);
+  transform: translate(-50%, -50%) scale(0.7);
+  opacity: 0.8;
+}
+
+/* Tukutuku Panel (Māori Weaving Pattern) */
+.tukutuku-panel {
+  background:
+    linear-gradient(135deg, var(--silver-fern) 2px, transparent 2px),
+    linear-gradient(225deg, var(--silver-fern) 2px, transparent 2px),
+    repeating-linear-gradient(0deg, var(--kauri-brown) 0 8px, transparent 8px 16px),
+    repeating-linear-gradient(90deg, var(--celtic-burgundy) 0 8px, transparent 8px 16px);
+  background-size: 32px 32px, 32px 32px, 16px 100%, 100% 16px;
+  background-position: 0 0, 0 0, 0 0, 0 0;
+  min-height: 160px;
+  border-radius: 1rem;
+  border: 3px double var(--celtic-burgundy);
+  box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+  overflow: hidden;
+  background-attachment: scroll;
+}
+
+/* Seasonal Bicultural Theme Variants */
+
+/* Takurua (Winter) - Celtic/Māori fusion */
+.season-takurua {
+  background: linear-gradient(135deg, var(--celtic-emerald) 60%, var(--silver-fern) 100%);
+  color: var(--text-inverse);
+  border: 4px solid var(--pounamu-green);
+  box-shadow: 0 4px 24px rgba(80, 200, 120, 0.12);
+  transition: background 0.8s cubic-bezier(.77,0,.18,1), color 0.6s, border 0.6s;
+  position: relative;
+}
+.season-takurua::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: 1rem;
+  background: repeating-linear-gradient(135deg, var(--silver-fern) 0 8px, transparent 8px 16px);
+  opacity: 0.12;
+  z-index: 1;
+}
+
+/* Koanga (Spring) - Celtic/Māori fusion */
+.season-koanga {
+  background: linear-gradient(135deg, var(--celtic-gold) 60%, var(--pounamu-green) 100%);
+  color: var(--text-primary);
+  border: 4px solid var(--celtic-gold);
+  box-shadow: 0 4px 24px rgba(255, 215, 0, 0.10);
+  transition: background 0.8s cubic-bezier(.77,0,.18,1), color 0.6s, border 0.6s;
+  position: relative;
+}
+.season-koanga::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: 1rem;
+  background: repeating-linear-gradient(45deg, var(--pounamu-green) 0 8px, transparent 8px 16px);
+  opacity: 0.10;
+  z-index: 1;
+}
+
+/* Raumati (Summer) - Celtic/Māori fusion */
+.season-raumati {
+  background: linear-gradient(135deg, var(--pohutukawa-red) 60%, var(--celtic-gold) 100%);
+  color: var(--text-inverse);
+  border: 4px solid var(--pohutukawa-red);
+  box-shadow: 0 4px 24px rgba(220, 20, 60, 0.10);
+  transition: background 0.8s cubic-bezier(.77,0,.18,1), color 0.6s, border 0.6s;
+  position: relative;
+}
+.season-raumati::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: 1rem;
+  background: repeating-linear-gradient(135deg, var(--celtic-gold) 0 8px, transparent 8px 16px);
+  opacity: 0.10;
+  z-index: 1;
+}
+
+/* Ngahuru (Autumn) - Celtic/Māori fusion */
+.season-ngahuru {
+  background: linear-gradient(135deg, var(--kauri-brown) 60%, var(--maori-kokowai) 100%);
+  color: var(--text-primary);
+  border: 4px solid var(--kauri-brown);
+  box-shadow: 0 4px 24px rgba(139, 69, 19, 0.10);
+  transition: background 0.8s cubic-bezier(.77,0,.18,1), color 0.6s, border 0.6s;
+  position: relative;
+}
+.season-ngahuru::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: 1rem;
+  background: repeating-linear-gradient(45deg, var(--maori-kokowai) 0 8px, transparent 8px 16px);
+  opacity: 0.10;
+  z-index: 1;
+}
+
+/* Smooth transition for all seasonal themes */
+.season-takurua,
+.season-koanga,
+.season-raumati,
+.season-ngahuru {
+  transition: background 0.8s cubic-bezier(.77,0,.18,1), color 0.6s, border 0.6s, box-shadow 0.6s;
+  border-radius: 1rem;
+  overflow: hidden;
+}
+/* Sacred Space Layout Principles: Celtic-Māori Fusion */
+
+/* Marae-inspired spatial organization */
+.marae-layout {
+  display: grid;
+  grid-template-areas:
+    "tapu tapu tapu"
+    "threshold threshold threshold"
+    "noa noa noa";
+  grid-template-rows: 1fr auto 2fr;
+  gap: var(--space-8);
+  padding: var(--space-12);
+  background: var(--bg-secondary);
+  border-radius: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Celtic contemplative space */
+.monastery-contemplative {
+  background: linear-gradient(135deg, var(--celtic-emerald) 60%, var(--celtic-gold) 100%);
+  border-radius: 2rem;
+  padding: var(--space-12) var(--space-8);
+  box-shadow: 0 8px 32px rgba(80, 200, 120, 0.08);
+  min-height: 320px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  letter-spacing: 0.02em;
+  font-family: var(--font-liturgical);
+  font-size: 1.25rem;
+  color: var(--text-primary);
+  margin-bottom: var(--space-8);
+}
+
+/* Sacred content areas (tapu) */
+.tapu-space {
+  grid-area: tapu;
+  background: var(--liturgical-violet);
+  color: var(--text-inverse);
+  border-radius: 1.5rem;
+  padding: var(--space-8);
+  box-shadow: 0 4px 24px rgba(138, 43, 226, 0.10);
+  border: 3px solid var(--celtic-gold);
+  margin-bottom: var(--space-6);
+  font-weight: 500;
+  letter-spacing: 0.03em;
+}
+
+/* Common/accessible areas (noa) */
+.noa-space {
+  grid-area: noa;
+  background: var(--bg-card);
+  color: var(--text-primary);
+  border-radius: 1rem;
+  padding: var(--space-8);
+  box-shadow: 0 2px 12px rgba(80, 200, 120, 0.07);
+  border: 2px solid var(--pounamu-green);
+  margin-top: var(--space-6);
+  font-weight: 400;
+}
+
+/* Transition spaces (sacred threshold) */
+.sacred-threshold {
+  grid-area: threshold;
+  background: linear-gradient(90deg, var(--maori-kokowai) 40%, var(--celtic-gold) 100%);
+  color: var(--text-inverse);
+  border-radius: 1rem;
+  padding: var(--space-6) var(--space-8);
+  box-shadow: 0 2px 16px rgba(160, 82, 45, 0.10);
+  border: 2px dashed var(--kauri-brown);
+  text-align: center;
+  font-style: italic;
+  margin: var(--space-4) 0;
+}
+
+/* Sacred space flow and whitespace usage */
+.marae-layout > .tapu-space,
+.marae-layout > .noa-space,
+.marae-layout > .sacred-threshold {
+  margin: 0;
+}
+
+/* Responsive adjustments for sacred space layout */
+@media (max-width: 900px) {
+  .marae-layout {
+    grid-template-areas:
+      "tapu"
+      "threshold"
+      "noa";
+    grid-template-rows: auto auto auto;
+    gap: var(--space-6);
+    padding: var(--space-6);
+  }
+  .tapu-space,
+  .noa-space,
+  .sacred-threshold {
+    padding: var(--space-4);
+    border-radius: 1rem;
+    font-size: 1rem;
+  }
+}
+
+/* Three Tikanga Anglican Structure Support */
+
+/* Tikanga Māori Anglican expression */
+.tikanga-maori {
+  background: linear-gradient(135deg, var(--maori-kokowai) 60%, var(--pounamu-green) 100%);
+  color: var(--text-inverse);
+  border: 4px solid var(--maori-black);
+  box-shadow: 0 4px 24px rgba(76, 29, 149, 0.10);
+  font-family: 'Noto Sans', Arial, sans-serif;
+  font-size: 1.15rem;
+  letter-spacing: 0.02em;
+  border-radius: 1rem;
+  padding: var(--space-8);
+  margin-bottom: var(--space-6);
+  /* Worship style: karakia, whakataukī, marae-inspired spacing */
+  /* Accessibility */
+  outline: none;
+}
+.tikanga-maori:focus {
+  box-shadow: 0 0 0 3px var(--pounamu-green);
+}
+
+/* Tikanga Pākehā Anglican expression */
+.tikanga-pakeha {
+  background: linear-gradient(135deg, var(--celtic-emerald) 60%, var(--celtic-gold) 100%);
+  color: var(--text-primary);
+  border: 4px solid var(--celtic-burgundy);
+  box-shadow: 0 4px 24px rgba(80, 200, 120, 0.10);
+  font-family: var(--font-liturgical);
+  font-size: 1.12rem;
+  letter-spacing: 0.01em;
+  border-radius: 1rem;
+  padding: var(--space-8);
+  margin-bottom: var(--space-6);
+  /* Worship style: liturgical, contemplative, Celtic manuscript cues */
+  /* Accessibility */
+  outline: none;
+}
+.tikanga-pakeha:focus {
+  box-shadow: 0 0 0 3px var(--celtic-gold);
+}
+
+/* Tikanga Pasifika Anglican expression */
+.tikanga-pasifika {
+  background: linear-gradient(135deg, #00b8d9 60%, #ffe066 100%);
+  color: #2d2d2d;
+  border: 4px solid #0077b6;
+  box-shadow: 0 4px 24px rgba(0, 184, 217, 0.10);
+  font-family: 'Segoe UI', Arial, sans-serif;
+  font-size: 1.13rem;
+  letter-spacing: 0.015em;
+  border-radius: 1rem;
+  padding: var(--space-8);
+  margin-bottom: var(--space-6);
+  /* Worship style: Pasifika motifs, vibrant, communal layout */
+  /* Accessibility */
+  outline: none;
+}
+.tikanga-pasifika:focus {
+  box-shadow: 0 0 0 3px #00b8d9;
+}
+
+/* Shared Anglican elements */
+.shared-anglican {
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  border: 2px solid var(--border-accent);
+  box-shadow: var(--shadow-light);
+  font-family: var(--font-ui);
+  font-size: 1.1rem;
+  border-radius: 0.75rem;
+  padding: var(--space-6);
+  margin-bottom: var(--space-4);
+  /* Flexible layout for shared worship */
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  /* Accessibility */
+  outline: none;
+}
+.shared-anglican:focus {
+  box-shadow: 0 0 0 2px var(--border-accent);
+}
+
+/* Responsive and accessibility enhancements */
+@media (max-width: 900px) {
+  .tikanga-maori,
+  .tikanga-pakeha,
+  .tikanga-pasifika,
+  .shared-anglican {
+    padding: var(--space-4);
+    font-size: 1rem;
+    border-radius: 0.5rem;
+  }
+}
+
+/* High contrast mode for Tikanga classes */
+@media (prefers-contrast: high) {
+  .tikanga-maori,
+  .tikanga-pakeha,
+  .tikanga-pasifika,
+  .shared-anglican {
+    background: #000;
+    color: #fff;
+    border-color: #fff;
+  }
+}
+
+/* ARIA landmark suggestion for flexible worship layouts */
+.tikanga-maori,
+.tikanga-pakeha,
+.tikanga-pasifika,
+.shared-anglican {
+  /* Example: role="region" can be set in HTML for screen readers */
+}
+
+/* Accessibility & Cultural Sensitivity Guidance:
+   - For all cultural symbols (e.g., .celtic-cross, .koru-decoration, .poutama-pattern, .niho-taniwha-border, .tukutuku-panel), ensure <img> or <svg> elements in HTML use descriptive alt text.
+   - Use ARIA labels for interactive elements representing cultural motifs.
+   - For bilingual content, use <span lang="mi"> for Māori and <span lang="en"> for English, and ensure screen readers can distinguish.
+   - Validate all visual motifs with cultural advisors for appropriateness.
+*/
+
+/* --- Cultural Symbol Animations: Celtic-Māori Fusion --- */
+
+/* Celtic interlacing animation */
+.celtic-flow {
+  position: relative;
+  z-index: 1;
+  animation: celticInterlace 4s cubic-bezier(.77,0,.18,1) infinite alternate;
+  background: linear-gradient(135deg, var(--celtic-emerald) 60%, var(--celtic-gold) 100%);
+  background-size: 200% 200%;
+  transition: box-shadow 0.6s;
+}
+@keyframes celticInterlace {
+  0% { background-position: 0% 50%; box-shadow: 0 0 0 0 var(--celtic-gold); }
+  50% { background-position: 100% 50%; box-shadow: 0 0 12px 2px var(--celtic-gold); }
+  100% { background-position: 0% 50%; box-shadow: 0 0 0 0 var(--celtic-gold); }
+}
+.celtic-flow:hover, .celtic-flow:focus {
+  box-shadow: 0 0 16px 4px var(--celtic-gold);
+  animation-duration: 2.5s;
+}
+
+/* Koru spiral animation */
+.koru-growth {
+  display: inline-block;
+  animation: koruSpiral 3.5s cubic-bezier(.77,0,.18,1) infinite alternate;
+  background: radial-gradient(circle at 70% 30%, var(--celtic-gold) 40%, transparent 100%);
+  border-radius: 50%;
+  transition: box-shadow 0.5s;
+}
+@keyframes koruSpiral {
+  0% { transform: scale(0.96) rotate(0deg); box-shadow: 0 0 0 0 var(--pounamu-green); }
+  50% { transform: scale(1.04) rotate(8deg); box-shadow: 0 0 8px 2px var(--pounamu-green); }
+  100% { transform: scale(0.96) rotate(0deg); box-shadow: 0 0 0 0 var(--pounamu-green); }
+}
+.koru-growth:hover, .koru-growth:focus {
+  box-shadow: 0 0 12px 3px var(--pounamu-green);
+  animation-duration: 2s;
+}
+
+/* Gentle pulsing for sacred elements */
+.sacred-pulse {
+  animation: sacredPulse 2.8s ease-in-out infinite alternate;
+  transition: box-shadow 0.5s;
+}
+@keyframes sacredPulse {
+  0% { box-shadow: 0 0 0 0 var(--liturgical-violet); opacity: 1; }
+  60% { box-shadow: 0 0 16px 4px var(--liturgical-violet); opacity: 0.96; }
+  100% { box-shadow: 0 0 0 0 var(--liturgical-violet); opacity: 1; }
+}
+.sacred-pulse:hover, .sacred-pulse:focus {
+  box-shadow: 0 0 20px 6px var(--celtic-gold);
+  animation-duration: 1.6s;
+}
+
+/* Smooth cultural theme transitions */
+.cultural-transition {
+  transition: background 1.2s cubic-bezier(.77,0,.18,1), color 0.8s, box-shadow 0.8s;
+  will-change: background, color, box-shadow;
+}
+.cultural-transition-loading {
+  animation: culturalFadeIn 1.4s cubic-bezier(.77,0,.18,1) both;
+}
+@keyframes culturalFadeIn {
+  0% { opacity: 0; filter: blur(2px); }
+  80% { opacity: 1; filter: blur(0.5px); }
+  100% { opacity: 1; filter: blur(0); }
+}
+
+/* Accessibility: Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .celtic-flow,
+  .koru-growth,
+  .sacred-pulse,
+  .cultural-transition,
+  .cultural-transition-loading {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* High Contrast Celtic Theme */
+.high-contrast-celtic {
+  background: #000;
+  color: #ffd700; /* Celtic gold */
+  border: 2px solid #50c878; /* Celtic emerald */
+  outline: 2px solid #ffd700;
+  /* Use with ARIA label: "Celtic high contrast section" in HTML */
+}
+
+/* High Contrast Māori Theme */
+.high-contrast-maori {
+  background: #000;
+  color: #a0522d; /* Māori kokowai */
+  border: 2px solid #4a7c59; /* Pounamu green */
+  outline: 2px solid #a0522d;
+  /* Use with ARIA label: "Māori high contrast section" in HTML */
+}
+
+/* Accessibility: For all cultural symbol classes, ensure alt text and ARIA labels are set in HTML.
+   Example: <img class="koru-decoration" alt="Koru spiral, Māori symbol of new life" />
+   Example: <div class="celtic-cross" aria-label="Celtic cross with Māori koru elements"></div>
+*/
+
+/* Bilingual Content: Use :lang(mi) and :lang(en) selectors for language-specific styles if needed.
+   Example: .bilingual-container :lang(mi) { font-family: 'Noto Sans', Arial, sans-serif; }
+   Example: .bilingual-container :lang(en) { font-family: 'EB Garamond', serif; }
+*/
+
+.site-footer {
+  font-size: 0.7rem;
+  padding: 0.25rem 0;
+  margin: 0;
+  color: #aaa;
+  text-align: center;
+}
+
+#verse-card-container {
+}
+
+/* New: Parallax Inspiration (Pure CSS, non-breaking) */
+.parallax-bg {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  /* Lined glassmorphism background inspired by Uiverse.io Splendid Quail */
+  background: linear-gradient(180deg, rgba(255,255,255,0.82), rgba(241,241,241,0.92));
+  background-image: linear-gradient(
+      90deg,
+      transparent 50px,
+      #ffb4b8 50px,
+      #ffb4b8 52px,
+      transparent 52px
+    ),
+    /* Thinner lined effect (lighter opacity, smaller thickness) */
+    linear-gradient(rgba(0,0,0,0.06) 0.05em, transparent 0.05em);
+  background-size: 100% 30px;
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.18);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+@media (prefers-color-scheme: dark) {
+  .parallax-bg {
+    background: linear-gradient(180deg, rgba(35,36,42,0.96), rgba(15,23,36,0.98));
+    background-image: linear-gradient(
+        90deg,
+        transparent 50px,
+        #23242a 50px,
+        #23242a 52px,
+        transparent 52px
+      ),
+      /* Dark-mode: thinner, lower-opacity horizontal rule for less abrupt contrast */
+      linear-gradient(rgba(255,255,255,0.03) 0.05em, transparent 0.05em);
+    background-size: 100% 30px;
+    box-shadow: 0 8px 32px 0 rgba(0,0,0,0.32);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-radius: 16px;
+    border: 1px solid rgba(200, 200, 255, 0.12);
+    transition: background 0.3s, background-image 0.3s;
+  }
+  .parallax-bg::before {
+    background: var(--bg-accent-gradient, linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%));
+    opacity: 0.13;
+  }
+
+  .container,
+  .card--glass,
+  .verse-card.card--glass,
+  .day-card.card--glass {
+    opacity: 0.92;
+  }
+}
+}
+
+.parallax-bg::before {
+  content: "";
+  position: absolute;
+  top: -50px;  /* Offset for parallax effect */
+  left: 0;
+  width: 100%;
+  height: calc(100% + 100px);  /* Extra height for scrolling depth */
+  background: var(--bg-accent-gradient);  /* Inspired depth */
+  background-attachment: scroll;
+  background-size: cover;
+  opacity: 0.1;  /* Subtle, not overpowering */
+  z-index: -1;
+  transform: translateZ(0);  /* Hardware acceleration */
+@media (prefers-color-scheme: dark) {
+  .parallax-bg::before {
+    background: var(--bg-accent-gradient, linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%));
+    opacity: 0.13;
+  }
+}
+}
+
+/* New: Fade-In Animations (Inspired by site's smooth loads) */
+#content-area, .verse-card {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeInUp 0.6s ease-out forwards;
+  animation-delay: 0.2s;  /* Stagger for delight */
+}
+
+#content-area {
+  touch-action: pan-y pinch-zoom;
+}
+
+.cached-reading-notice {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin: 0 0 var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  color: var(--text-warning);
+  background: var(--bg-warning);
+  border-left: 4px solid var(--color-warning);
+  border-radius: 0.5rem;
+}
+
+.cached-reading-notice [lang="mi"] {
+  font-size: 0.95em;
+}
+
+.pwa-update-notice,
+.pwa-offline-notice {
+  position: fixed;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  left: max(1rem, env(safe-area-inset-left));
+  z-index: 10001;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  width: min(42rem, calc(100% - 2rem));
+  margin-inline: auto;
+  padding: var(--space-3) var(--space-4);
+  color: var(--text-primary);
+  background: var(--bg-card);
+  border: 1px solid var(--border-primary);
+  border-radius: 0.75rem;
+  box-shadow: var(--shadow-strong);
+}
+
+.pwa-offline-notice {
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.pwa-offline-notice [lang="mi"] {
+  font-size: 0.95em;
+}
+
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Reveal / fade-in-up */
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 10px, 0);
+  will-change: opacity, transform;
+  transition: opacity 520ms cubic-bezier(.16,.84,.3,1), transform 520ms cubic-bezier(.16,.84,.3,1);
+}
+
+.reveal--visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .reveal--visible {
+    transition: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}
+
+/* New: High-Contrast Black/White Mode (Inspired by site's #000/#fff) */
+body.high-contrast {
+  --bg-primary: #000;
+  --bg-card: #000;
+  --text-primary: #fff;
+  --border-primary: #fff;
+  --bg-accent: #000;
+  --text-accent: #fff;
+  --shadow-light: none;  /* Flat for contrast */
+}
+
+/* New: Smooth Scrolling Enhancements (Inspired by parallax/scroll) */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Hover scale + depth effects (GPU-accelerated) */
+.interactive-hover, .btn, button, a.button, .day-card, .verse-card, .card {
+  will-change: transform, box-shadow;
+  transform: translate3d(0,0,0);
+  transition: transform var(--interaction-time) var(--interaction-ease), box-shadow var(--interaction-time) var(--interaction-ease);
+  box-shadow: var(--shadow-subtle);
+  backface-visibility: hidden;
+  -webkit-font-smoothing: subpixel-antialiased;
+}
+
+/* Adaptive focus rings: respects theme and high-contrast prefs */
+.interactive-hover:focus-visible,
+.btn:focus-visible,
+button:focus-visible,
+a.button:focus-visible,
+.day-card:focus-visible,
+.verse-card:focus-visible,
+.card:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--text-accent) 36%, transparent), var(--shadow-medium);
+}
+
+@media (prefers-color-scheme: dark) {
+  .interactive-hover:focus-visible,
+  .btn:focus-visible,
+  button:focus-visible,
+  a.button:focus-visible,
+  .day-card:focus-visible,
+  .verse-card:focus-visible,
+  .card:focus-visible {
+    box-shadow: 0 0 0 3px rgba(96,165,250,0.32), var(--shadow-medium);
+  }
+}
+
+/* Hover / keyboard focus visual */
+.interactive-hover:hover,
+.interactive-hover:focus-visible,
+.btn:hover, .btn:focus-visible,
+button:hover, button:focus-visible,
+a.button:hover, a.button:focus-visible,
+.day-card:hover, .verse-card:hover, .card:hover {
+  transform: translate3d(0, -4px, 1px) scale(var(--hover-scale));
+  box-shadow: var(--shadow-medium);
+}
+
+/* Active / pressed */
+.interactive-hover:active,
+.btn:active,
+button:active,
+a.button:active,
+.day-card:active,
+.verse-card:active,
+.card:active {
+  transform: translate3d(0, -1px, 0) scale(var(--active-scale));
+  box-shadow: var(--shadow-subtle);
+}
+
+.btn,
+.ui-toggle-btn,
+.reading-text,
+.day-card {
+  touch-action: manipulation;
+}
+
+.btn:active,
+.ui-toggle-btn:active,
+.day-card:active {
+  transition-duration: 50ms;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .interactive-hover, .btn, button, a.button, .day-card, .verse-card, .card {
+    transition: none !important;
+    transform: none !important;
+    box-shadow: var(--shadow-subtle) !important;
+  }
+}
+
+/* Responsive Grid for Tiled Feel (Inspired by project tiles) */
+@media (min-width: 900px) {
+  .readings-section {
+    display: grid;
+    /* Small-grid rule for better mobile-first tiling */
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--space-4);
+  }
+}
+
+/* Reduced Motion: Preserve inspirations safely */
+@media (prefers-reduced-motion: reduce) {
+  .day-card:hover, .verse-card:hover { transform: none; }
+  @keyframes fadeInUp { to { opacity: 1; transform: none; } }
+}
+/* UI overlay / runtime settings panel (appended) */
+:root {
+  --ui-panel-width: 320px;
+  --ui-z: 1200;
+}
+
+/* Hamburger toggle (fixed, accessible) */
+.ui-hamburger {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: calc(var(--ui-z) + 10) !important;
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  background: var(--bg-card);
+  color: transparent !important;
+  font-size: 0 !important;
+  line-height: 0 !important;
+  box-shadow: var(--shadow-medium);
+  border: 1px solid var(--border-primary);
+  cursor: pointer;
+}
+
+/* Overlay backdrop */
+.ui-overlay {
+  position: fixed;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: flex-end;
+  z-index: calc(var(--ui-z) + 1000); /* force overlay above all UI chrome */
+  background: rgba(0,0,0,0.2);
+}
+
+/* Panel (slides in from right) */
+.ui-overlay[aria-hidden="false"] {
+  display: flex;
+}
+/* A transformed or backdrop-filtered ancestor (main.container) becomes the
+   containing block for fixed descendants, which sizes this overlay to the
+   full page height instead of the viewport and leaves lower panel sections
+   unreachable (the page itself is scroll-locked while the panel is open).
+   Release the trap while the panel is open so the overlay covers the
+   viewport and .ui-panel-inner (overflow-y: auto) scrolls internally. */
+body:has(.ui-overlay[aria-hidden="false"]) .container {
+  transform: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.ui-panel-inner {
+  position: relative;
+  z-index: calc(var(--ui-z) + 1001); /* ensure panel and its close button sit above overlay chrome */
+  width: var(--ui-panel-width);
+  max-width: calc(100% - 32px);
+  height: 100%;
+  max-height: 100dvh;
+  background: var(--bg-card);
+  color: var(--text-primary);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.18);
+  padding: var(--space-4);
+  box-sizing: border-box;
+  transform: translateX(6px);
+  transition: transform 300ms var(--interaction-ease), opacity 200ms var(--interaction-ease);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  border-radius: 16px;
+}
+
+/* Panel header / footer */
+.ui-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+.ui-panel-header h2 { font-size: var(--fs-scale-md); margin: 0; }
+
+/* Controls layout */
+.ui-panel-section { margin-bottom: var(--space-4); }
+.ui-controls { display:flex; gap: var(--space-2); flex-wrap:wrap; }
+.ui-toggle-btn { min-width: 96px; }
+
+.ui-panel-tier-controls {
+  display: flex;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
+.ui-panel-tier-toggle {
+  min-width: 84px;
+}
+
+.ui-panel-section.is-collapsed {
+  display: none !important;
+}
+
+/* Preview */
+.ui-preview { display:flex; gap: var(--space-3); align-items:center; }
+.ui-preview-text { font-size: var(--fs-scale-sm); color:var(--text-secondary); }
+
+/* Visible panel animation when opened */
+.ui-overlay[aria-hidden="false"] .ui-panel-inner { transform: translateX(0); }
+
+/* Focus management visuals */
+.ui-panel-inner :focus { outline: none; box-shadow: 0 0 0 3px rgba(66,133,244,0.12); }
+
+/* Small screens: panel becomes full-width bottom sheet */
+@media (max-width: 540px) {
+  .ui-panel-inner {
+    width: 100%;
+    max-width: 100%;
+    border-radius: 8px 8px 0 0;
+    justify-self: end;
+    transform: translateY(100%);
+  }
+  .ui-overlay { align-items: flex-end; }
+  .ui-overlay[aria-hidden="false"] .ui-panel-inner {
+    transform: translateY(0);
+  }
+  .ui-hamburger { right: 12px; top: 12px; }
+}
+
+/* Collapsible controls (Task 11): the toggle is mobile-only; #controls-body
+   uses display:contents so its children stay grid items of .controls and
+   the desktop layout is unchanged. */
+.controls-toggle { display: none; }
+#controls-body { display: contents; }
+
+@media (max-width: 768px) {
+  .controls-toggle {
+    display: flex;
+    grid-column: 1 / -1;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .controls-toggle::after { content: "▾"; }
+  .controls-toggle[aria-expanded="true"]::after { content: "▴"; }
+  /* Collapsed: hide the body (also removes controls from tab order).
+     #current-date sits outside #controls-body so aria-live still works. */
+  .controls-toggle[aria-expanded="false"] ~ #controls-body { display: none; }
+}
+
+@media (max-width: 768px) {
+  .controls {
+    position: sticky;
+    /* Stick below the sticky header (measured by uiSettings into
+       --header-sticky-offset) instead of underneath it at top: 0. */
+    top: var(--header-sticky-offset, 0px);
+    z-index: 40;
+  }
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .ui-panel-inner { transition: none !important; }
+}
+
+/* High contrast fallbacks */
+@media (prefers-contrast: high) {
+  .ui-panel-inner { background: #000; color: #fff; border: 2px solid #fff; box-shadow: none; }
+  .ui-overlay { background: rgba(0,0,0,0.6); }
+}
+
+/* Body toggles that main.js will add/remove */
+
+/* Layout toggles */
+body.layout-fullwidth .container,
+body.layout-fullwidth .container.layout-lectionary,
+.container.layout-lectionary.layout-fullwidth {
+  width: 100vw !important;
+  max-width: none !important;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+}
+
+/* Narrow / readable */
+body.layout-narrow .container {
+  max-width: 900px !important;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Theme toggles (light/dark) */
+body.theme-dark {
+  --bg-primary: #0f1724;
+  --bg-card: #0b1220;
+  --text-primary: #e6eef8;
+  --text-secondary: #c7d6ea;
+  --bg-accent: #4f46e5;
+  --border-primary: rgba(255,255,255,0.06);
+}
+body.theme-light {
+  /* rely on default :root values; overriding not necessary but included for clarity */
+  --bg-primary: var(--color-neutral-50);
+  --bg-card: #fff;
+  --text-primary: var(--color-neutral-800);
+}
+
+/* Font toggles */
+body.font-eb {
+  --font-ui: "EB Garamond", "Garamond", serif;
+  --font-liturgical: "EB Garamond", "Garamond", serif;
+  font-family: var(--font-liturgical);
+}
+body.font-inter {
+  --font-ui: "Inter", "Noto Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-liturgical: "EB Garamond", "Garamond", serif;
+  font-family: var(--font-ui);
+}
+
+/* Live preview updates for .colour-indicator */
+#ui-preview-indicator {
+  width: calc(var(--space-10));
+  height: calc(var(--space-10));
+  font-size: 0.95rem;
+  line-height: 1;
+}
+
+/* When high-contrast requested, remove premium sheen */
+@media (prefers-contrast: high) {
+  .colour-indicator.premium::after { display: none !important; }
+}
+
+/* Ensure overlay elements are above site-footer and parallax background */
+.ui-overlay, .ui-hamburger { transform: translateZ(0); will-change: transform, opacity; }
+/* ---------------------------------------------------------------------------
+   Reader mode: targeted visual changes when the page root/ancestor sets
+   data-view-mode="reader" (e.g. &lt;html data-view-mode="reader"&gt; or
+   &lt;body data-view-mode="reader"&gt;). Rules below:
+   - hide UI chrome (panel, controls, footer, toggle)
+   - maximize reading area
+   - smooth transition when toggling modes
+   - visible active-state indicator for mode buttons
+   - responsive adjustments and basic cross-browser fallbacks
+   --------------------------------------------------------------------------- */
+
+/* Required hiding (explicit per task)
+   Note: #ui-panel and #ui-toggle are intentionally NOT hidden so users can
+   always access controls to switch back from Reader mode. */
+[data-view-mode="reader"] .controls,
+[data-view-mode="reader"] .site-footer {
+  display: none !important;
+}
+
+/* Make reading area full-width / immersive when reader mode is enabled */
+[data-view-mode="reader"] .container,
+[data-view-mode="reader"] .verse-card-root,
+[data-view-mode="reader"] .verse-card {
+  width: 100% !important;
+  max-width: 100vw !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  padding-left: var(--space-6) !important;
+  padding-right: var(--space-6) !important;
+  background: transparent !important; /* keep reading surface minimal */
+}
+
+/* Slightly reduce surrounding padding on very small viewports */
+@media (max-width: 600px) {
+  [data-view-mode="reader"] .container,
+  [data-view-mode="reader"] .verse-card-root {
+    padding-left: var(--space-3) !important;
+    padding-right: var(--space-3) !important;
+  }
+}
+
+/* Smooth transitions for mode switching (respects reduced-motion) */
+:root { --mode-transition-time: 320ms; --mode-transition-ease: cubic-bezier(.16,.84,.3,1); }
+
+[data-view-mode] .container,
+[data-view-mode] .verse-card-root,
+[data-view-mode] .verse-card,
+[data-view-mode] .ui-panel-inner,
+[data-view-mode] .controls,
+[data-view-mode] .site-footer,
+[data-view-mode] .ui-hamburger {
+  -webkit-transition: opacity var(--mode-transition-time) var(--mode-transition-ease), -webkit-transform var(--mode-transition-time) var(--mode-transition-ease), max-width var(--mode-transition-time) var(--mode-transition-ease);
+  -moz-transition: opacity var(--mode-transition-time) var(--mode-transition-ease), -moz-transform var(--mode-transition-time) var(--mode-transition-ease), max-width var(--mode-transition-time) var(--mode-transition-ease);
+  transition: opacity var(--mode-transition-time) var(--mode-transition-ease), transform var(--mode-transition-time) var(--mode-transition-ease), max-width var(--mode-transition-time) var(--mode-transition-ease);
+}
+
+/* Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  [data-view-mode] .container,
+  [data-view-mode] .verse-card-root,
+  [data-view-mode] .verse-card,
+  [data-view-mode] .ui-panel-inner,
+  [data-view-mode] .controls,
+  [data-view-mode] .site-footer,
+  [data-view-mode] .ui-hamburger {
+    -webkit-transition: none !important;
+    -moz-transition: none !important;
+    transition: none !important;
+  }
+}
+
+/* Ensure hidden UI elements are not focusable via keyboard */
+[data-view-mode="reader"] .controls a,
+[data-view-mode="reader"] .controls button,
+[data-view-mode="reader"] .controls input,
+[data-view-mode="reader"] .controls select,
+[data-view-mode="reader"] #ui-panel a,
+[data-view-mode="reader"] #ui-panel button {
+  pointer-events: none;
+}
+
+/* Re-enable pointer events for the mode toggle buttons so users can switch modes while in Reader mode.
+   This specifically allows the Book/Reader toggle elements to remain interactive even when other
+   UI panel controls are disabled for immersive reading. Placed after the generic rule so it overrides. */
+[data-view-mode="reader"] #ui-view-book,
+[data-view-mode="reader"] #ui-view-book button,
+[data-view-mode="reader"] #ui-view-reader,
+[data-view-mode="reader"] #ui-view-reader button {
+  pointer-events: auto;
+}
+
+/* Mode button / toggle active state visuals (accessible and visible) */
+/* Generic mode button class used by JS: .mode-btn or existing .ui-toggle-btn */
+.mode-btn,
+.ui-toggle-btn {
+  border-radius: 0.35rem;
+  -webkit-tap-highlight-color: transparent;
+  transition: box-shadow var(--mode-transition-time) var(--mode-transition-ease), background-color var(--mode-transition-time) var(--mode-transition-ease), color var(--mode-transition-time) var(--mode-transition-ease);
+  outline: none;
+}
+
+/* Active / pressed state for toggles (supports aria-pressed, .active, or [aria-pressed="true"]) */
+.mode-btn.active,
+.ui-toggle-btn.active,
+.ui-toggle-btn[aria-pressed="true"],
+.mode-btn[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--bg-accent) 18%, var(--bg-card));
+  color: var(--text-inverse);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.14), 0 0 0 4px color-mix(in srgb, var(--bg-accent) 28%, transparent);
+  border: 1px solid color-mix(in srgb, var(--bg-accent) 24%, transparent);
+}
+
+/* Ensure toggles remain readable in dark mode */
+@media (prefers-color-scheme: dark) {
+  .mode-btn.active,
+  .ui-toggle-btn.active,
+  .ui-toggle-btn[aria-pressed="true"],
+  .mode-btn[aria-pressed="true"] {
+    background: color-mix(in srgb, var(--bg-accent) 22%, rgba(255,255,255,0.02));
+    color: var(--text-inverse);
+  }
+}
+
+/* Small-screen tweak: hide hamburger when in reader mode to avoid accidental toggles */
+@media (max-width: 540px) {
+  [data-view-mode="reader"] .ui-hamburger {
+    display: none !important;
+  }
+}
+
+/* Cross-browser fallbacks: prefer non-prefixed but include common vendor prefixes for transforms/transitions */
+[data-view-mode] .container,
+[data-view-mode] .verse-card-root,
+[data-view-mode] .ui-panel-inner {
+  -webkit-transform: translateZ(0);
+  -moz-transform: translateZ(0);
+  transform: translateZ(0);
+}
+
+/* Ensure Book/Reader toggle buttons are fully interactive in Reader mode.
+   Use very-specific selectors and !important so this cannot be overridden by
+   the generic "disable UI in reader mode" rules. Also add cursor feedback. */
+body[data-view-mode="reader"] #ui-view-book,
+body[data-view-mode="reader"] #ui-view-reader,
+body[data-view-mode="reader"] button#ui-view-book,
+body[data-view-mode="reader"] button#ui-view-reader,
+[data-view-mode="reader"] #ui-view-book,
+[data-view-mode="reader"] #ui-view-reader,
+[data-view-mode="reader"] button#ui-view-book,
+[data-view-mode="reader"] button#ui-view-reader {
+  pointer-events: auto !important;
+  cursor: pointer !important;
+  z-index: calc(var(--ui-z) + 20) !important;
+  -webkit-tap-highlight-color: transparent !important;
+}
+
+/* End of reader-mode block */
+
+/* Mobile responsiveness fixes */
+
+/* ── Help panel: instructional callout ── */
+.help-panel {
+  position: relative;
+  z-index: auto;
+  pointer-events: auto;
+  background: color-mix(in srgb, var(--color-info-light) 60%, var(--bg-card));
+  border: 1.5px solid color-mix(in srgb, var(--color-info) 40%, var(--border-primary));
+  border-left: 5px solid var(--color-info);
+  border-radius: 12px;
+  margin-bottom: var(--space-8);
+  padding: var(--space-6) var(--space-6) var(--space-6) calc(var(--space-6) + 2.2rem);
+  box-shadow: 0 2px 8px rgba(59,130,246,0.10), 0 4px 16px rgba(0,0,0,0.06);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  gap: var(--space-4);
+}
+
+.help-panel::before {
+  content: "ℹ️";
+  position: absolute;
+  left: var(--space-4);
+  top: var(--space-6);
+  font-size: 1.3rem;
+  line-height: 1;
+}
+
+.help-panel p {
+  margin: 0;
+  line-height: 1.6;
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+}
+
+.help-panel p strong:first-child {
+  display: block;
+  margin-bottom: var(--space-2);
+  font-size: 1.05rem;
+  color: var(--text-primary);
+  letter-spacing: 0.01em;
+}
+
+.help-panel .btn {
+  padding: 0.75rem 2rem;
+  min-height: 48px;
+  pointer-events: auto;
+  touch-action: manipulation;
+  white-space: nowrap;
+  align-self: flex-end;
+  flex: 0 0 auto;
+  border-radius: 8px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+/* ── Controls: navigation card ── */
+.controls {
+  margin-top: 0;
+  margin-bottom: var(--space-6);
+  gap: var(--space-3);
+  border: 1px solid var(--border-primary);
+  border-radius: 12px;
+  box-shadow: var(--shadow-subtle);
+  padding: var(--space-4);
+  background: var(--bg-card);
+}
+
+.controls label,
+.controls input,
+.controls select,
+.controls .actions {
+  width: 100%;
+}
+
+.controls > * {
+  margin-bottom: var(--space-3);
+}
+
+.controls > *:last-child {
+  margin-bottom: 0;
+}
+
+.controls .actions {
+  margin-top: 0;
+}
+
+/* Scale header font sizes */
+@media (max-width: 768px) {
+  header h1 {
+    font-size: 1.5rem;
+  }
+}
+
+/* Improve controls button layout */
+@media (max-width: 768px) {
+  .controls {
+    gap: var(--space-3);
+  }
+}
+
+/* Optimize date picker and select elements */
+@media (max-width: 768px) {
+  #date-picker,
+  select {
+    font-size: 16px;
+    height: 44px;
+  }
+}
+
+/* Reduce verse card min-height */
+@media (max-width: 768px) {
+  .verse-card-root {
+    min-height: 40vh;
+  }
+}
+
+/* Fix parallax background performance */
+@media (max-width: 768px) {
+  .parallax-bg::before {
+    background-attachment: scroll;
+  }
+}
+
+/* Enhance UI panel bottom sheet animation */
+@media (max-width: 540px) {
+  .ui-panel-inner {
+    transform: translateY(100%);
+  }
+  .ui-overlay[aria-hidden="false"] .ui-panel-inner {
+    transform: translateY(0);
+  }
+}
+
+/* Improve footer positioning */
+@media (max-width: 768px) {
+  .site-footer {
+    padding: var(--space-2);
+    font-size: 0.65rem;
+  }
+}
+/* Uiverse.io-inspired Glassmorphism Button */
+.uiverse-glass-btn {
+  padding: 0.75rem 2rem;
+  border-radius: 1.5rem;
+  background: rgba(255,255,255,0.18);
+  box-shadow: inset 0 -1px 0 rgba(0,0,0,0.06), 0 8px 24px rgba(0,0,0,0.12);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255,255,255,0.28);
+  color: #23242a;
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  transition: background 0.3s, color 0.3s, box-shadow 0.3s, transform 220ms var(--interaction-ease);
+}
+.uiverse-glass-btn:hover, .uiverse-glass-btn:focus {
+  background: rgba(255,255,255,0.32);
+  color: #4f46e5;
+  box-shadow: 0 12px 40px 0 rgba(31,38,135,0.22);
+  transform: scale(1.03);
+  outline: none;
+}
+.btn-icon {
+  margin-right: 0.6rem;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Uiverse.io-inspired Glassmorphism Card */
+.uiverse-glass-card {
+  border-radius: 1.5rem;
+  background: rgba(255,255,255,0.22);
+  box-shadow: 0 8px 32px 0 rgba(31,38,135,0.18);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.28);
+  padding: 2rem 1.5rem;
+  color: #23242a;
+  font-size: 1.05rem;
+  font-weight: 500;
+  transition: background 0.3s, box-shadow 0.3s;
+}
+.uiverse-glass-card:hover, .uiverse-glass-card:focus-within {
+  background: rgba(255,255,255,0.32);
+  box-shadow: 0 12px 40px 0 rgba(31,38,135,0.22);
+  outline: none;
+}
+
+/* Dark mode variants */
+@media (prefers-color-scheme: dark) {
+  .uiverse-glass-btn {
+    background: rgba(35,36,42,0.32);
+    color: #e6eef8;
+    border: 1px solid rgba(200,200,255,0.18);
+  }
+  .uiverse-glass-btn:hover, .uiverse-glass-btn:focus {
+    background: rgba(35,36,42,0.48);
+    color: #8fbfff;
+  }
+  .uiverse-glass-card {
+    background: rgba(35,36,42,0.38);
+    color: #e6eef8;
+    border: 1px solid rgba(200,200,255,0.18);
+  }
+  .uiverse-glass-card:hover, .uiverse-glass-card:focus-within {
+    background: rgba(35,36,42,0.52);
+  }
+}
+/* Golden cross close button */
+.ui-close-cross {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  color: #D4AF37 !important;
+  padding: 0.2em 0.6em 0.2em 0.6em !important;
+  font-size: 1.7rem !important;
+  line-height: 1 !important;
+  border-radius: 50%;
+  transition: background 0.18s, box-shadow 0.18s;
+  outline: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ui-close-cross:hover,
+.ui-close-cross:focus {
+  background: rgba(212, 175, 55, 0.12) !important;
+  box-shadow: 0 0 0 3px #D4AF3755;
+  color: #23242a !important; /* Improved contrast for accessibility */
+  outline: none;
+}
+
+.ui-close-cross span[aria-hidden="true"] {
+  color: #D4AF37 !important;
+  font-size: 1.7rem !important;
+  font-family: var(--font-liturgical);
+  font-weight: bold;
+  line-height: 1;
+  pointer-events: none;
+  display: inline-block;
+  transition: transform 420ms cubic-bezier(.16,.84,.3,1), color 200ms;
+  /* For accessibility: allow animation to be overridden by reduced motion */
+}
+
+.ui-close-cross:active span[aria-hidden="true"] {
+  animation: ui-hamburger-spin 600ms linear;
+}
+
+/* Continuous spin and color/scale on hover/focus, matching hamburger */
+.ui-close-cross:hover span[aria-hidden="true"],
+.ui-close-cross:focus span[aria-hidden="true"] {
+  animation: ui-hamburger-hover-spin-continuous 2.4s linear infinite;
+  color: #e6c767 !important;
+  transform: scale(1.1);
+}
+
+/* Respect prefers-reduced-motion for close cross spin */
+@media (prefers-reduced-motion: reduce) {
+  .ui-close-cross span[aria-hidden="true"],
+  .ui-close-cross:hover span[aria-hidden="true"],
+  .ui-close-cross:focus span[aria-hidden="true"] {
+    animation: none !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+/* Force the UI close button above the hamburger and ensure hamburger stays beneath overlay/panel */
+#ui-close {
+  position: relative;
+  z-index: calc(var(--ui-z) + 2000) !important;
+  pointer-events: auto !important;
+}
+
+/* Keep hamburger lower than overlay/panel */
+/* removed duplicate .ui-hamburger z-index block (merged above) */
+/* Replace hamburger glyph with a golden cross and add hover/click spin (keeps the .ui-hamburger name) */
+/* removed duplicate .ui-hamburger glyph-hiding block (merged above) */
+
+/* Decorative golden cross shown via pseudo-element */
+.ui-hamburger::after {
+  content: "✝";
+  font-family: var(--font-liturgical);
+  font-size: 1.25rem;
+  color: #D4AF37;
+  display: inline-block;
+  width: 1.6rem;
+  height: 1.6rem;
+  line-height: 1.6rem;
+  text-align: center;
+  transform-origin: center;
+  transition: transform 420ms cubic-bezier(.16,.84,.3,1), color 200ms;
+  filter: drop-shadow(0 2px 6px rgba(122,91,28,0.6));
+  pointer-events: none; /* let the button receive clicks */
+}
+
+/* Friendly micro-interaction */
+.ui-hamburger:hover::after,
+.ui-hamburger:focus-visible::after {
+  animation: ui-hamburger-hover-spin-continuous 2.4s linear infinite;
+  color: #e6c767;
+  /* Fix: let animation handle both spin and scale */
+}
+
+/* Touch/active/click: full spin */
+.ui-hamburger:active::after,
+.ui-hamburger.ui-hamburger--spinning::after {
+  animation: ui-hamburger-spin 600ms linear;
+}
+
+/* Touch support: add .ui-hamburger--spinning via JS for 600ms on tap/click for mobile */
+@media (hover: none) and (pointer: coarse) {
+  .ui-hamburger:active::after,
+  .ui-hamburger.ui-hamburger--spinning::after {
+    animation: ui-hamburger-spin 600ms linear;
+  }
+}
+
+/* Subtle continuous spin for hover/focus */
+@keyframes ui-hamburger-hover-spin-continuous {
+  0%   { transform: rotate(0deg) scale(1.1);}
+  100% { transform: rotate(360deg) scale(1.1);}
+}
+
+/* Full spin for click/tap */
+@keyframes ui-hamburger-spin {
+  from { transform: rotate(0deg) scale(1.2);}
+  to   { transform: rotate(360deg) scale(1.2);}
+}
+
+/* Respect reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .ui-hamburger::after,
+  .ui-hamburger:hover::after,
+  .ui-hamburger:focus-visible::after,
+  .ui-hamburger:active::after,
+  .ui-hamburger.ui-hamburger--spinning::after {
+    transition: none !important;
+    animation: none !important;
+    transform: none !important;
+  }
+}
+
+/* Responsive controls: tablet and up - switch to row layout */
+@media (min-width: 768px) {
+  .controls {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-4);
+    padding: 16px;
+  }
+  .actions {
+    margin-left: auto;
+    width: auto;
+    justify-content: flex-end;
+    flex-wrap: nowrap;
+  }
+  .actions > * {
+    flex: none;
+  }
+}
+
+/* Small screens: extra compact at 320px */
+@media (max-width: 320px) {
+  .controls {
+    padding: var(--space-1);
+    gap: var(--space-1);
+  }
+  .btn {
+    padding: var(--space-1) var(--space-2);
+    font-size: 0.85rem;
+  }
+  .actions > * {
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+}
+
+/* Ensure no horizontal scrolling */
+html {
+  overflow-x: hidden;
+}
+
+/* Mobile and small-screen layout refinements */
+@media (pointer: coarse), (max-width: 768px) {
+  button,
+  input[type="button"],
+  input[type="submit"],
+  input[type="reset"],
+  input[type="date"],
+  select,
+  a[href],
+  [role="button"],
+  [onclick],
+  .reading-action,
+  .reading-text {
+    min-height: 48px;
+    min-width: 48px;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+@media (max-width: 768px) {
+  body {
+    padding: var(--space-3) var(--space-2);
+  }
+
+  .container {
+    padding-left: var(--space-3);
+    padding-right: var(--space-3);
+    border-radius: 12px;
+  }
+
+  .help-panel {
+    width: 100%;
+    max-width: 100%;
+    max-height: min(70vh, 520px);
+    margin-left: 0;
+    margin-right: 0;
+    padding: var(--space-4) var(--space-4) var(--space-4) calc(var(--space-4) + 2rem);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    box-sizing: border-box;
+  }
+
+  .help-panel p {
+    font-size: clamp(0.9rem, 2.6vw, 0.98rem);
+    line-height: 1.65;
+    letter-spacing: 0.01em;
+  }
+
+  .help-panel .btn,
+  #help-panel-dismiss {
+    min-height: 48px;
+    padding: 0.85rem 1.75rem;
+    align-self: stretch;
+    text-align: center;
+    border-radius: 10px;
+  }
+
+  .ui-overlay {
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .ui-panel-inner {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    max-height: 85dvh;
+    margin-top: env(safe-area-inset-top);
+    padding: var(--space-4) var(--space-3) max(var(--space-4), env(safe-area-inset-bottom));
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    border-radius: 16px 16px 0 0;
+    transform: translateY(100%);
+  }
+
+  .ui-overlay[aria-hidden="false"] .ui-panel-inner {
+    transform: translateY(0);
+  }
+
+  .ui-panel-header {
+    gap: var(--space-3);
+    margin-bottom: var(--space-3);
+    flex-wrap: wrap;
+  }
+
+  .ui-panel-header h2 {
+    font-size: clamp(1.05rem, 3.2vw, 1.2rem);
+  }
+
+  .ui-panel-section {
+    margin-bottom: var(--space-5);
+  }
+
+  .ui-panel-tier-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  .ui-toggle-btn,
+  .ui-panel-tier-toggle {
+    flex: 1 1 calc(50% - var(--space-3));
+    min-height: 48px;
+    justify-content: center;
+  }
+
+  .controls {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .actions {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    width: 100%;
+    position: fixed;
+    bottom: max(var(--space-4), env(safe-area-inset-bottom));
+    left: 0;
+    right: 0;
+    z-index: 60;
+    background: var(--bg-card);
+    padding: var(--space-3);
+    border-top: 1px solid var(--border-color);
+    transform: translateZ(0);
+  }
+
+  .actions > .btn {
+    width: 100%;
+    min-height: 48px;
+    justify-content: center;
+  }
+
+  .container {
+    padding-bottom: calc(var(--space-4) + 48px + var(--space-3) * 2);
+  }
+
+  #date-picker,
+  input#date-picker,
+  .controls select {
+    width: 100%;
+    min-height: 48px;
+    font-size: 16px;
+  }
+
+  .ui-hamburger,
+  #ui-toggle {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+  }
+
+  #open-help-inline {
+    min-height: 48px;
+    min-width: 48px;
+  }
+
+  #view-toggle-label,
+  #layout-label,
+  #theme-label,
+  #font-label {
+    font-size: clamp(0.9rem, 2.5vw, 1rem);
+    line-height: 1.45;
+    margin-bottom: var(--space-2);
+  }
+
+  .ui-panel-section .ui-toggle-btn + .ui-toggle-btn {
+    margin-top: 0;
+  }
+
+  #content-area,
+  .content-area,
+  .verse-card-root,
+  .verse-card {
+    padding: var(--space-4) var(--space-3);
+  }
+
+  .english-text,
+  .liturgical,
+  .verse-text,
+  .reading-text {
+    font-size: clamp(1rem, 3.2vw, 1.15rem);
+    line-height: 1.65;
+    letter-spacing: 0.01em;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  .reading-action {
+    margin-left: var(--space-2);
+  }
+
+  .site-footer {
+    padding: var(--space-4) var(--space-3);
+    font-size: clamp(0.8rem, 2.4vw, 0.9rem);
+    line-height: 1.5;
+    text-align: center;
+  }
+
+}
+
+@media (max-width: 480px) {
+  body {
+    padding: var(--space-2) var(--space-1);
+  }
+
+  .container {
+    padding-left: var(--space-2);
+    padding-right: var(--space-2);
+    border-radius: 10px;
+  }
+
+  .help-panel {
+    padding: var(--space-3) var(--space-3) var(--space-3) calc(var(--space-3) + 1.75rem);
+    max-height: min(75vh, 480px);
+  }
+
+  .help-panel .btn {
+    width: 100%;
+    min-height: 48px;
+  }
+
+  .ui-panel-inner {
+    padding: var(--space-3) var(--space-2) max(var(--space-3), env(safe-area-inset-bottom));
+    max-height: 85dvh;
+    margin-top: env(safe-area-inset-top);
+  }
+
+  .ui-controls {
+    flex-direction: column;
+  }
+
+  .ui-toggle-btn,
+  .ui-panel-tier-toggle {
+    flex: 1 1 100%;
+    min-height: 48px;
+  }
+
+  #date-picker,
+  input#date-picker,
+  .controls select {
+    min-height: 48px;
+    font-size: 16px;
+  }
+
+  .actions > .btn {
+    min-height: 48px;
+    font-size: 1rem;
+  }
+
+  .ui-hamburger {
+    top: 10px;
+    right: 10px;
+  }
+
+  .english-text,
+  .liturgical,
+  .verse-text,
+  .reading-text {
+    font-size: clamp(0.95rem, 3.8vw, 1.1rem);
+    line-height: 1.7;
+  }
+
+  .site-footer {
+    padding: var(--space-3) var(--space-2);
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .help-panel {
+    padding-left: calc(var(--space-2) + 1.5rem);
+  }
+
+  .ui-panel-inner {
+    padding: var(--space-2) var(--space-2) max(var(--space-2), env(safe-area-inset-bottom));
+  }
+
+  .actions {
+    gap: var(--space-2);
+  }
+
+  .actions > .btn {
+    min-width: 48px;
+    flex: 1 1 auto;
+  }
+}

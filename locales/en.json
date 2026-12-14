@@ -1,0 +1,20 @@
+{
+  "welcome": "Welcome",
+  "readings": "Readings",
+  "collect": "Collect",
+  "publicHoliday": "Public Holiday",
+  "notes": "Notes",
+  "alternativeReadings": "Alternative Readings",
+  "error": "An error occurred",
+  "navigation": "Navigation",
+  "dailyEucharisticLectionary": "Daily Eucharistic Lectionary",
+  "morningPrayer": "Morning Prayer",
+  "eveningPrayer": "Evening Prayer",
+  "otherEveningReadings": "Other Evening Readings",
+  "revisedCommonLectionary": "Revised Common Lectionary",
+  "fas": "FAS",
+  "anzpb": "ANZPB",
+  "lectionaryHeader": "Lectionary Header",
+  "year": "Year",
+  "liturgicalColour": "Liturgical Colour"
+}
