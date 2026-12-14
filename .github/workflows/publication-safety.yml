@@ -1,0 +1,34 @@
+name: Publication safety check
+
+# Manual pre-publication gate (data-delivery roadmap P3-3 / W-019).
+# Scans tracked files for annual lectionary JSON, the sample fixture,
+# environment files, and sourcemaps before any public push.
+# Secret scanning is covered separately by gitleaks.yml (W-009).
+#
+# This workflow is intentionally manual-dispatch only: in the current
+# PRIVATE repo the scan fails by design (data/ files are tracked here),
+# and a failing check must never block Render deploys (which require
+# checks to pass). Run it in the public repo, where it must pass, or
+# locally via `node scripts/check-publication-safety.mjs <staging-dir>`.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  publication-safety:
+    name: Scan for data files, env files, sourcemaps
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7.0.1 # v7.0.1
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '24.22.3'
+      - run: node scripts/check-publication-safety.mjs

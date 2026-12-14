@@ -1,0 +1,27 @@
+name: Gitleaks secret scan
+
+on:
+  pull_request:
+    branches: [feat/QualityAndSecurityAssessment, master]
+    types: [opened, synchronize, reopened]
+  push:
+    branches: [feat/QualityAndSecurityAssessment, master]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  gitleaks:
+    name: Scan for secrets
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: gitleaks/gitleaks-action@408470122a93d628020e1309b01211e5b0a0e3c3 # v2.0.0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITLEAKS_LICENSE_KEY: ${{ secrets.GITLEAKS_LICENSE_KEY }}
