@@ -3166,9 +3166,23 @@ a.button:active,
    full page height instead of the viewport and leaves lower panel sections
    unreachable (the page itself is scroll-locked while the panel is open).
    Release the trap while the panel is open so the overlay covers the
-   viewport and .ui-panel-inner (overflow-y: auto) scrolls internally. */
+   viewport and .ui-panel-inner (overflow-y: auto) scrolls internally.
+   Primary mechanism: body.ui-panel-open, toggled by uiSettings.js
+   openPanel()/closePanel() — works in browsers without :has() support
+   (e.g. older Edge, W-021/W-022). The :has() rule below is progressive
+   enhancement. Keep the two rules SEPARATE (never one selector list):
+   in a browser without :has() support an invalid selector drops the
+   whole rule, which would also drop the class-based release. Keep the
+   declarations in both rules in sync. */
+body.ui-panel-open .container {
+  transform: none;
+  -webkit-transform: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
 body:has(.ui-overlay[aria-hidden="false"]) .container {
   transform: none;
+  -webkit-transform: none;
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
 }
