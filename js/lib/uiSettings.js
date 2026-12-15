@@ -295,6 +295,11 @@ export function initUISettings() {
       try { document.documentElement.style.overflow = 'hidden'; } catch (e) {}
       try { panel.setAttribute('aria-hidden', 'false'); } catch (e) {}
       try { toggle.setAttribute('aria-expanded', 'true'); } catch (e) {}
+      // Release the containing-block trap on main.container (see styles.css
+      // body.ui-panel-open rule) before the fixed overlay becomes visible.
+      // The class is the primary mechanism: it works in browsers without
+      // :has() support (e.g. older Edge), unlike the CSS-only release.
+      try { document.body.classList.add('ui-panel-open'); } catch (e) {}
       panel.style.display = 'flex';
       setBackgroundInert(true, [panel, toggle]);
       const f = focusable()[0];
@@ -315,6 +320,7 @@ export function initUISettings() {
       try { panel.setAttribute('aria-hidden', 'true'); } catch (e) {}
       try { toggle.setAttribute('aria-expanded', 'false'); } catch (e) {}
       panel.style.display = 'none';
+      try { document.body.classList.remove('ui-panel-open'); } catch (e) {}
       setBackgroundInert(false, [panel, toggle]);
       try { document.body.style.overflow = previousBodyOverflow; } catch (e) {}
       try { document.documentElement.style.overflow = previousHtmlOverflow; } catch (e) {}
