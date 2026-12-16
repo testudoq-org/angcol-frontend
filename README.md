@@ -1,5 +1,9 @@
 # AngCol — Lectionary Frontend
 
+<!-- sync-marker:start -->
+Last synced from private commit `21b44d581b5bc273bdb30a6b1f2e43b58723bfb8`
+<!-- sync-marker:end -->
+
 Public static frontend for the AngCol lectionary web application (HTML/CSS/JS).
 
 This repository contains only the frontend. The backend API and the
