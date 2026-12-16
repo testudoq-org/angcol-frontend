@@ -1,5 +1,8 @@
 title = "angcol gitleaks config"
 
+[extend]
+useDefault = true
+
 [allowlist]
 description = "Empty placeholder assignments in the .env.example template (e.g. SONARQUBE_TOKEN= with no value) trigger generic-api-key false positives across history; the template must never contain real secrets"
 paths = ['''\.env\.example$''']
