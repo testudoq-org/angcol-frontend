@@ -14,13 +14,19 @@
  * Minimal, defensive, accessible, respects prefers-reduced-motion / high-contrast
  */
 
+import { applyHeaderVariationVisibility } from './renderers/header.js';
+
 export function initUISettings() {
   if (typeof document === 'undefined') return;
   const LS_PREFIX = 'uiPref:';
-  const KEYS = { layout: 'uiLayout', theme: 'uiTheme', font: 'uiFont', view: 'uiView', dateFormat: 'uiDateFormat' };
+  const KEYS = { layout: 'uiLayout', theme: 'uiTheme', font: 'uiFont', view: 'uiView', dateFormat: 'uiDateFormat', showVariation: 'uiShowVariation' };
 
   function normalizeDateFormat(value) {
     return value === 'episcopalian' ? 'episcopalian' : 'anglican';
+  }
+
+  function normalizeShowVariation(value) {
+    return value === 'off' ? 'off' : 'on';
   }
 
   function setupStickyHeaderOffset() {
@@ -121,6 +127,12 @@ export function initUISettings() {
     // Date format (display only; internal dates stay ISO YYYY-MM-DD)
     body.setAttribute('data-date-format', normalizeDateFormat(settings.dateFormat));
     try { body.removeAttribute('data-dateformat'); } catch (e) { /* ignore */ }
+    // Show/hide header variation element
+    const showVariation = normalizeShowVariation(settings.showVariation);
+    body.setAttribute('data-show-variation', showVariation);
+    const mainEl = document.getElementById('main');
+    if (mainEl) mainEl.setAttribute('data-show-variation', showVariation);
+    applyHeaderVariationVisibility(showVariation !== 'off');
     // Update preview indicator font class if present
     const previewText = q('#ui-preview-indicator');
     if (previewText) {
@@ -135,7 +147,8 @@ export function initUISettings() {
       theme: loadPref(KEYS.theme) || null,
       font: loadPref(KEYS.font) || null,
       view: loadPref(KEYS.view) || 'book',
-      dateFormat: normalizeDateFormat(loadPref(KEYS.dateFormat))
+      dateFormat: normalizeDateFormat(loadPref(KEYS.dateFormat)),
+      showVariation: loadPref(KEYS.showVariation) === 'off' ? 'off' : 'on'
     };
   }
 
@@ -163,8 +176,12 @@ export function initUISettings() {
   }
 
   function persistAndApply(key, value) {
-    const mapping = { layout: KEYS.layout, theme: KEYS.theme, font: KEYS.font, view: KEYS.view, dateFormat: KEYS.dateFormat };
-    const normalizedValue = key === 'dateFormat' ? normalizeDateFormat(value) : value;
+    const mapping = { layout: KEYS.layout, theme: KEYS.theme, font: KEYS.font, view: KEYS.view, dateFormat: KEYS.dateFormat, showVariation: KEYS.showVariation };
+    const normalizedValue = key === 'dateFormat'
+      ? normalizeDateFormat(value)
+      : key === 'showVariation'
+        ? normalizeShowVariation(value)
+        : value;
     if (mapping[key]) savePref(mapping[key], normalizedValue);
     const s = getCurrentSettings();
     s[key] = normalizedValue;
@@ -397,7 +414,12 @@ export function initUISettings() {
           const mainEl = document.getElementById('main');
           if (mainEl) mainEl.setAttribute(`data-${attrName}`, value);
         } catch (e) { /* ignore */ }
-        persistAndApply(setting, value);
+        // showVariation is a single on/off toggle: invert on each click rather
+        // than applying the button's fixed data-value (which would always be 'on').
+        const finalValue = setting === 'showVariation'
+          ? (getCurrentSettings().showVariation === 'on' ? 'off' : 'on')
+          : value;
+        persistAndApply(setting, finalValue);
       });
     });
 
@@ -427,7 +449,7 @@ export function initUISettings() {
   const API = {
     get: () => getCurrentSettings(),
     set: (key, value) => {
-      if (!['layout','theme','font','view','dateFormat'].includes(key)) throw new Error('invalid key');
+      if (!['layout','theme','font','view','dateFormat','showVariation'].includes(key)) throw new Error('invalid key');
       persistAndApply(key, value);
     },
     reset: () => {

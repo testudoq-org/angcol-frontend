@@ -65,6 +65,40 @@
   --liturgical-white-gradient: linear-gradient(180deg, rgba(255,255,255,0.96), rgba(245,245,245,0.8));
   --liturgical-red-gradient: linear-gradient(135deg, #ff6b6b 0%, #dc143c 60%, #b31222 100%);
 
+  /* ------------------------------------------------------------------
+     Liturgical season tokens (light theme).
+     Colours are defined here as CSS custom properties — never hardcoded
+     in JS. The banner reads tints via data-season and the accent line
+     via data-colour. Tints are low-alpha (<=0.10) so they never reduce
+     banner text contrast below WCAG AA (4.5:1).
+     ------------------------------------------------------------------ */
+  --header-outer-shadow: 0 8px 26px rgba(0,0,0,0.28), inset 0 1px 0 rgba(255,255,255,0.02);
+
+  /* Season tints — subtle banner background overlay (driven by data-season) */
+  --season-tint-advent: rgba(138, 43, 226, 0.08);
+  --season-tint-christmas: rgba(212, 175, 55, 0.06);
+  --season-tint-epiphany: rgba(212, 175, 55, 0.06);
+  --season-tint-lent: rgba(106, 60, 106, 0.08);
+  --season-tint-holy-week: rgba(138, 43, 226, 0.08);
+  --season-tint-easter: rgba(212, 175, 55, 0.06);
+  --season-tint-pentecost: rgba(220, 20, 60, 0.08);
+  --season-tint-ordinary: rgba(34, 139, 34, 0.08);
+  --season-tint-feast-white: rgba(255, 255, 255, 0.04);
+  --season-tint-neutral: none;
+
+  /* Season accent lines — thin liturgical-colour accent (defined per season,
+     applied via data-colour in the rules below) */
+  --season-accent-advent: var(--liturgical-violet);
+  --season-accent-christmas: #d4af37;
+  --season-accent-epiphany: #d4af37;
+  --season-accent-lent: #6a3c6a;
+  --season-accent-holy-week: var(--liturgical-red);
+  --season-accent-easter: #d4af37;
+  --season-accent-pentecost: var(--liturgical-red);
+  --season-accent-ordinary: var(--liturgical-green);
+  --season-accent-feast-white: #d4af37;
+  --season-accent-neutral: transparent;
+
   /* Celtic-Māori Fusion Colors */
   --celtic-emerald: #50c878;
   --celtic-gold: #ffd700;
@@ -684,6 +718,60 @@ body.theme-dark .header-liturgical {
     height: 32px;
   }
 }
+
+/* ------------------------------------------------------------------
+   Liturgical season banner theming.
+   Applied via data-season (tint) and data-colour (accent line) on
+   header.header-liturgical. Colours come from CSS custom properties
+   (light + dark themes above). No animation, no external images,
+   no Māori artwork, no seasonal label.
+   ------------------------------------------------------------------ */
+
+/* Season tint: subtle inset overlay on the banner background (driven by data-season) */
+header.header-liturgical[data-season] {
+  box-shadow: inset 0 0 0 100vh var(--season-tint), var(--header-outer-shadow);
+}
+
+/* Thin liturgical-colour accent line at the top of the banner (driven by data-colour) */
+header.header-liturgical[data-colour] {
+  border-top: 3px solid var(--liturgical-violet); /* fallback */
+}
+header.header-liturgical[data-colour="V"] { border-top-color: var(--liturgical-violet); }
+header.header-liturgical[data-colour="W"] { border-top-color: var(--liturgical-white); }
+header.header-liturgical[data-colour="G"] { border-top-color: var(--liturgical-green); }
+header.header-liturgical[data-colour="R"] { border-top-color: var(--liturgical-red); }
+
+/* Neutral fallback: no tint, no accent — current banner look */
+header.header-liturgical[data-season="neutral"] {
+  box-shadow: var(--header-outer-shadow);
+  border-top: none;
+}
+
+/* Season motif — one small SVG per season, data-uri, no external images */
+.season-motif {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  margin-left: 0.4rem;
+  vertical-align: middle;
+  opacity: 0.85;
+}
+
+/* Respect prefers-reduced-motion: no transitions on season changes */
+@media (prefers-reduced-motion: reduce) {
+  header.header-liturgical[data-season] {
+    transition: none !important;
+  }
+}
+
+/* Extension point: approved seasonal artwork may be inserted here later.
+   No Māori-specific artwork or patterns. Do not hotlink external images.
+   Example hook: <div class="season-artwork" data-season="advent">...</div> */
+.season-artwork-extension-point {
+  /* reserved for future approved artwork */
+}
+
+/* ------------------------------------------------------------------ */
 
 header h1 {
   font-weight: 500;
@@ -3329,6 +3417,31 @@ body.theme-dark {
   --text-secondary: #c7d6ea;
   --bg-accent: #4f46e5;
   --border-primary: rgba(255,255,255,0.06);
+
+  /* Liturgical season tokens (dark theme) — darker/muted variants */
+  --header-outer-shadow: 0 8px 20px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.02);
+
+  --season-tint-advent: rgba(138, 43, 226, 0.06);
+  --season-tint-christmas: rgba(212, 175, 55, 0.05);
+  --season-tint-epiphany: rgba(212, 175, 55, 0.05);
+  --season-tint-lent: rgba(106, 60, 106, 0.06);
+  --season-tint-holy-week: rgba(138, 43, 226, 0.06);
+  --season-tint-easter: rgba(212, 175, 55, 0.05);
+  --season-tint-pentecost: rgba(220, 20, 60, 0.06);
+  --season-tint-ordinary: rgba(34, 139, 34, 0.06);
+  --season-tint-feast-white: rgba(255, 255, 255, 0.03);
+  --season-tint-neutral: none;
+
+  --season-accent-advent: var(--liturgical-violet);
+  --season-accent-christmas: #d4af37;
+  --season-accent-epiphany: #d4af37;
+  --season-accent-lent: #6a3c6a;
+  --season-accent-holy-week: var(--liturgical-red);
+  --season-accent-easter: #d4af37;
+  --season-accent-pentecost: var(--liturgical-red);
+  --season-accent-ordinary: var(--liturgical-green);
+  --season-accent-feast-white: #d4af37;
+  --season-accent-neutral: transparent;
 }
 body.theme-light {
   /* rely on default :root values; overriding not necessary but included for clarity */
