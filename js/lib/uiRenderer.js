@@ -9,6 +9,7 @@ import logger from '../logger.js';
 import { getById, query } from './dom-adapter.js';
 import { BASE_PATH } from './apiHandler.js';
 import { createHeader } from './renderers/header.js';
+import { resolveSeasonAndColour } from './seasonResolver.js';
 import { formatDateLongForDisplayMode, getDateFormatMode } from './date-utils.js';
 import { createReadingsSection } from './renderers/readings.js';
 import { createCollectSection } from './renderers/collect.js';
@@ -483,7 +484,8 @@ export function initUIRenderer({ getRefs, setBusy }) {
 
     const helpers = { formatReadingType, renderReadingGroup };
     const fragment = document.createDocumentFragment();
-    fragment.appendChild(createHeader(dayData, formattedDate, raw));
+    const { season, colour } = resolveSeasonAndColour(dayData);
+    fragment.appendChild(createHeader(dayData, formattedDate, raw, season, colour));
     fragment.appendChild(createReadingsSection(dayData, helpers));
     const collect = createCollectSection(dayData);
     if (collect) fragment.appendChild(collect);

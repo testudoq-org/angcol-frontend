@@ -57,7 +57,70 @@
           Select a date to view readings &middot; Tap a reading to open the full passage &middot; Use Prev / Next or ← → keys to navigate &middot; Press ☰ for display settings &middot; Click <strong>?</strong> to reopen this guide</p>
         <button id="help-panel-dismiss" class="btn" type="button" aria-label="Dismiss help panel">Got it</button>
       </section>
-  <!-- UI Overlay Toggle (persistent settings) -->
+
+      <section class="controls" aria-label="Controls" role="navigation">
+        <button type="button" id="controls-toggle" class="btn controls-toggle" aria-expanded="true" aria-controls="controls-body">Select date</button>
+        <span id="current-date" class="sr-only" aria-live="polite"></span>
+        <div id="controls-body">
+          <label for="date-picker">Select date</label>
+          <input id="date-picker" type="date" />
+
+          <label for="bible-version-select">Version</label>
+          <select id="bible-version-select" aria-label="Bible version"></select>
+          <div id="bible-version-current" aria-live="polite"></div>
+
+          <!-- Robust date picker initialization script -->
+          <!-- Date-picker initialization logic moved to js/main.js -->
+
+          <div class="actions">
+            <button class="btn btn-primary btn-deemphasized" id="load-day" aria-label="Load selected day">Load Day</button>
+            <button class="btn" id="load-today" aria-label="Load today">Today</button>
+            <button class="btn btn-secondary" id="open-help-inline" aria-label="Open quick start guide">?</button>
+            <!-- Load Month button removed as requested -->
+            <button class="btn btn-secondary" id="prev-day" aria-label="Previous day">← Previous Day</button>
+            <button class="btn btn-secondary" id="next-day" aria-label="Next day">Next Day →</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="content-area" class="content-area" aria-live="polite" data-qa="content-area">
+        <div class="loading">
+          <div class="spinner" aria-hidden="true" aria-labelledby="spinner-label">
+            <svg preserveAspectRatio="xMidYMid meet" width="260" height="180" viewBox="0 0 40 40" class="celtic-loader" xmlns="http://www.w3.org/2000/svg" focusable="false" aria-hidden="true">
+              <path d="M29.760000000000005 18.72 c0 7.28 -3.9200000000000004 13.600000000000001 -9.840000000000002 16.96 c -2.8800000000000003 1.6800000000000002 -6.24 2.64 -9.840000000000002 2.64 c -3.6 0 -6.88 -0.96 -9.76 -2.64 c0 -7.28 3.9200000000000004 -13.52 9.840000000000002 -16.96 c2.8800000000000003 -1.6800000000000002 6.24 -2.64 9.76 -2.64 S26.880000000000003 17.040000000000003 29.760000000000005 18.72 c5.84 3.3600000000000003 9.76 9.68 9.840000000000002 16.96 c -2.8800000000000003 1.6800000000000002 -6.24 2.64 -9.76 2.64 c -3.6 0 -6.88 -0.96 -9.840000000000002 -2.64 c -5.84 -3.3600000000000003 -9.76 -9.68 -9.76 -16.96 c0 -7.28 3.9200000000000004 -13.600000000000001 9.76 -16.96 C25.84 5.120000000000001 29.760000000000005 11.440000000000001 29.760000000000005 18.72z" pathLength="100" stroke-width="4" fill="none" class="track"></path>
+              <path d="M29.760000000000005 18.72 c0 7.28 -3.9200000000000004 13.600000000000001 -9.840000000000002 16.96 c -2.8800000000000003 1.6800000000000002 -6.24 2.64 -9.840000000000002 2.64 c -3.6 0 -6.88 -0.96 -9.76 -2.64 c0 -7.28 3.9200000000000004 -13.52 9.840000000000002 -16.96 c2.8800000000000003 -1.6800000000000002 6.24 -2.64 9.76 -2.64 S26.880000000000003 17.040000000000003 29.760000000000005 18.72 c5.84 3.3600000000000003 9.76 9.68 9.840000000000002 16.96 c -2.8800000000000003 1.6800000000000002 -6.24 2.64 -9.76 2.64 c -3.6 0 -6.88 -0.96 -9.840000000000002 -2.64 c -5.84 -3.3600000000000003 -9.76 -9.68 -9.76 -16.96 c0 -7.28 3.9200000000000004 -13.600000000000001 9.76 -16.96 C25.84 5.120000000000001 29.760000000000005 11.440000000000001 29.760000000000005 18.72z" pathLength="100" stroke-width="4" fill="none" class="car"></path>
+            </svg>
+          </div>
+          <p id="spinner-label">Select a date to view lectionary readings</p>
+        </div>
+      </section>
+
+      <!-- Month navigation removed for clarity and maintainability -->
+
+      <!-- Inline verse card container (primary output area) -->
+      <aside id="verse-card-container" class="verse-card-root" aria-live="polite" aria-label="Bible verse display area">
+        <section class="verse-card placeholder" aria-label="Bible verse card placeholder" tabindex="0">
+          <article aria-label="Verse card: John 3:16">
+            <h3 style="color: #9ca3af;">John 3:16</h3>
+            <p class="verse-body" style="color: #9ca3af; font-style: italic;">
+              Click on any Bible reference in the lectionary to view the passage here.
+            </p>
+          </article>
+        </section>
+      </aside>
+    </main>
+
+    <footer class="site-footer">
+      <span class="app-version">v1.0.3</span>
+      <!-- sync-marker:start --><span class="sync-marker">Last synced from private commit 7252cca1e6ccf06b99abd9e2d9ab01598a6036c7</span><!-- sync-marker:end -->
+      <span class="footer-legal"><span id="year"></span> &copy; Stephen Stewart. Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International License.</span>
+    </footer>
+  </div>  <!-- End parallax wrapper -->
+
+  <!-- UI Overlay Toggle (persistent settings).
+     Placed outside .parallax-bg so the fixed .ui-overlay lives in the root
+     stacking context and is guaranteed to paint above header.header-liturgical
+     (z-index 100, isolation: isolate) regardless of Edge version or extensions. -->
   <div id="ui-controls-root" aria-hidden="false">
     <button id="ui-toggle" class="btn ui-hamburger" aria-controls="ui-panel" aria-expanded="false" aria-label="Open display settings">
       ☰
@@ -136,6 +199,13 @@
           </div>
         </section>
 
+        <section class="ui-panel-section" data-ui-tier="more" aria-labelledby="show-variation-label">
+          <h3 id="show-variation-label">Show Variation</h3>
+          <div class="ui-controls">
+            <button class="btn ui-toggle-btn" data-setting="showVariation" data-value="on" id="ui-show-variation" aria-pressed="true">Show</button>
+          </div>
+        </section>
+
         <section class="ui-panel-section" data-ui-tier="quick" aria-labelledby="preview-label">
           <h3 id="preview-label">Preview</h3>
           <div class="ui-preview">
@@ -150,65 +220,6 @@
       </div>
     </div>
   </div>
-
-      <section class="controls" aria-label="Controls" role="navigation">
-        <button type="button" id="controls-toggle" class="btn controls-toggle" aria-expanded="true" aria-controls="controls-body">Select date</button>
-        <span id="current-date" class="sr-only" aria-live="polite"></span>
-        <div id="controls-body">
-          <label for="date-picker">Select date</label>
-          <input id="date-picker" type="date" />
-
-          <label for="bible-version-select">Version</label>
-          <select id="bible-version-select" aria-label="Bible version"></select>
-          <div id="bible-version-current" aria-live="polite"></div>
-
-          <!-- Robust date picker initialization script -->
-          <!-- Date-picker initialization logic moved to js/main.js -->
-
-          <div class="actions">
-            <button class="btn btn-primary btn-deemphasized" id="load-day" aria-label="Load selected day">Load Day</button>
-            <button class="btn" id="load-today" aria-label="Load today">Today</button>
-            <button class="btn btn-secondary" id="open-help-inline" aria-label="Open quick start guide">?</button>
-            <!-- Load Month button removed as requested -->
-            <button class="btn btn-secondary" id="prev-day" aria-label="Previous day">← Previous Day</button>
-            <button class="btn btn-secondary" id="next-day" aria-label="Next day">Next Day →</button>
-          </div>
-        </div>
-      </section>
-
-      <section id="content-area" class="content-area" aria-live="polite" data-qa="content-area">
-        <div class="loading">
-          <div class="spinner" aria-hidden="true" aria-labelledby="spinner-label">
-            <svg preserveAspectRatio="xMidYMid meet" width="260" height="180" viewBox="0 0 40 40" class="celtic-loader" xmlns="http://www.w3.org/2000/svg" focusable="false" aria-hidden="true">
-              <path d="M29.760000000000005 18.72 c0 7.28 -3.9200000000000004 13.600000000000001 -9.840000000000002 16.96 c -2.8800000000000003 1.6800000000000002 -6.24 2.64 -9.840000000000002 2.64 c -3.6 0 -6.88 -0.96 -9.76 -2.64 c0 -7.28 3.9200000000000004 -13.52 9.840000000000002 -16.96 c2.8800000000000003 -1.6800000000000002 6.24 -2.64 9.76 -2.64 S26.880000000000003 17.040000000000003 29.760000000000005 18.72 c5.84 3.3600000000000003 9.76 9.68 9.840000000000002 16.96 c -2.8800000000000003 1.6800000000000002 -6.24 2.64 -9.76 2.64 c -3.6 0 -6.88 -0.96 -9.840000000000002 -2.64 c -5.84 -3.3600000000000003 -9.76 -9.68 -9.76 -16.96 c0 -7.28 3.9200000000000004 -13.600000000000001 9.76 -16.96 C25.84 5.120000000000001 29.760000000000005 11.440000000000001 29.760000000000005 18.72z" pathLength="100" stroke-width="4" fill="none" class="track"></path>
-              <path d="M29.760000000000005 18.72 c0 7.28 -3.9200000000000004 13.600000000000001 -9.840000000000002 16.96 c -2.8800000000000003 1.6800000000000002 -6.24 2.64 -9.840000000000002 2.64 c -3.6 0 -6.88 -0.96 -9.76 -2.64 c0 -7.28 3.9200000000000004 -13.52 9.840000000000002 -16.96 c2.8800000000000003 -1.6800000000000002 6.24 -2.64 9.76 -2.64 S26.880000000000003 17.040000000000003 29.760000000000005 18.72 c5.84 3.3600000000000003 9.76 9.68 9.840000000000002 16.96 c -2.8800000000000003 1.6800000000000002 -6.24 2.64 -9.76 2.64 c -3.6 0 -6.88 -0.96 -9.840000000000002 -2.64 c -5.84 -3.3600000000000003 -9.76 -9.68 -9.76 -16.96 c0 -7.28 3.9200000000000004 -13.600000000000001 9.76 -16.96 C25.84 5.120000000000001 29.760000000000005 11.440000000000001 29.760000000000005 18.72z" pathLength="100" stroke-width="4" fill="none" class="car"></path>
-            </svg>
-          </div>
-          <p id="spinner-label">Select a date to view lectionary readings</p>
-        </div>
-      </section>
-
-      <!-- Month navigation removed for clarity and maintainability -->
-
-      <!-- Inline verse card container (primary output area) -->
-      <aside id="verse-card-container" class="verse-card-root" aria-live="polite" aria-label="Bible verse display area">
-        <section class="verse-card placeholder" aria-label="Bible verse card placeholder" tabindex="0">
-          <article aria-label="Verse card: John 3:16">
-            <h3 style="color: #9ca3af;">John 3:16</h3>
-            <p class="verse-body" style="color: #9ca3af; font-style: italic;">
-              Click on any Bible reference in the lectionary to view the passage here.
-            </p>
-          </article>
-        </section>
-      </aside>
-    </main>
-
-    <footer class="site-footer">
-      <span class="app-version">v1.0.1</span>
-      <!-- sync-marker:start --><span class="sync-marker">Last synced from private commit 21b44d581b5bc273bdb30a6b1f2e43b58723bfb8</span><!-- sync-marker:end -->
-      <span class="footer-legal">2025 &copy; Stephen Stewart. Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International License. Author: Testudo</span>
-    </footer>
-  </div>  <!-- End parallax wrapper -->
 
   <!-- Core viewer script + event handler to resolve .reading-text clicks -->
   <!-- Consolidated application script -->
