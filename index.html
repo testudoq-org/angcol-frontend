@@ -72,14 +72,6 @@
           <!-- Robust date picker initialization script -->
           <!-- Date-picker initialization logic moved to js/main.js -->
 
-          <div class="actions">
-            <button class="btn btn-primary btn-deemphasized" id="load-day" aria-label="Load selected day">Load Day</button>
-            <button class="btn" id="load-today" aria-label="Load today">Today</button>
-            <button class="btn btn-secondary" id="open-help-inline" aria-label="Open quick start guide">?</button>
-            <!-- Load Month button removed as requested -->
-            <button class="btn btn-secondary" id="prev-day" aria-label="Previous day">← Previous Day</button>
-            <button class="btn btn-secondary" id="next-day" aria-label="Next day">Next Day →</button>
-          </div>
         </div>
       </section>
 
@@ -110,9 +102,20 @@
       </aside>
     </main>
 
+    <!-- Fixed bottom nav: placed outside .container so position:fixed resolves
+         relative to the viewport, not the flex container (Chromium quirk). -->
+    <div class="actions">
+      <button class="btn btn-primary btn-deemphasized" id="load-day" aria-label="Load selected day">Load Day</button>
+      <button class="btn" id="load-today" aria-label="Load today">Today</button>
+      <button class="btn btn-secondary" id="open-help-inline" aria-label="Open quick start guide">?</button>
+      <!-- Load Month button removed as requested -->
+      <button class="btn btn-secondary" id="prev-day" aria-label="Previous day">← Previous Day</button>
+      <button class="btn btn-secondary" id="next-day" aria-label="Next day">Next Day →</button>
+    </div>
+
     <footer class="site-footer">
-      <span class="app-version">v1.0.4</span>
-      <!-- sync-marker:start --><span class="sync-marker">Last synced from private commit bc26f4b8ef9a3dca35b4d87e921c8098817fc95a</span><!-- sync-marker:end -->
+      <span class="app-version">v1.0.7</span>
+      <!-- sync-marker:start --><span class="sync-marker">Last synced from private commit 44ee676dc5f1f0f637aa2cf9d256ec9b9b366a23</span><!-- sync-marker:end -->
       <span class="footer-legal"><span id="year"></span> &copy; Stephen Stewart. Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International License.</span>
     </footer>
   </div>  <!-- End parallax wrapper -->
@@ -206,6 +209,13 @@
           </div>
         </section>
 
+        <section class="ui-panel-section" data-ui-tier="more" aria-labelledby="show-support-links-label">
+          <h3 id="show-support-links-label">Show Support Links</h3>
+          <div class="ui-controls">
+            <button class="btn ui-toggle-btn" data-setting="showSupportLinks" data-value="on" id="ui-show-support-links" aria-pressed="true">Show</button>
+          </div>
+        </section>
+
         <section class="ui-panel-section" data-ui-tier="quick" aria-labelledby="preview-label">
           <h3 id="preview-label">Preview</h3>
           <div class="ui-preview">
@@ -225,7 +235,65 @@
   <!-- Consolidated application script -->
   <script src="js/lectionary-help.js" type="module"></script>
   <script src="js/main.js" type="module"></script>
+  <script src="js/support-links.js" type="module"></script>
   <script src="js/index-bootstrap.js" type="module"></script>
   <script src="js/pwa.js" type="module"></script>
+  <script>
+    // Support links toggle: hides/shows .support-links in the footer.
+    // State persists via localStorage under key uiPref:uiShowSupportLinks.
+    (function() {
+      const LS_KEY = 'uiPref:uiShowSupportLinks';
+      const btn = document.getElementById('ui-show-support-links');
+      if (!btn) return;
+
+      function getSaved() {
+        try { return localStorage.getItem(LS_KEY); } catch (e) { return null; }
+      }
+      function save(val) {
+        try { localStorage.setItem(LS_KEY, val); } catch (e) { /* ignore */ }
+      }
+
+      function apply(show, el) {
+        if (!el) return;
+        if (show) {
+          el.removeAttribute('hidden');
+          btn.setAttribute('aria-pressed', 'true');
+          btn.classList.add('active');
+        } else {
+          el.setAttribute('hidden', '');
+          btn.setAttribute('aria-pressed', 'false');
+          btn.classList.remove('active');
+        }
+      }
+
+      // .support-links is rendered asynchronously by support-links.js (after
+      // locale fetch), so observe the DOM for its appearance.
+      const observer = new MutationObserver(function() {
+        const el = document.querySelector('.support-links');
+        if (el) {
+          observer.disconnect();
+          const saved = getSaved();
+          apply(saved !== 'off', el);
+        }
+      });
+      observer.observe(document.body, { childList: true, subtree: true });
+
+      // Check immediately in case it already exists.
+      const existing = document.querySelector('.support-links');
+      if (existing) {
+        observer.disconnect();
+        const saved = getSaved();
+        apply(saved !== 'off', existing);
+      }
+
+      btn.addEventListener('click', function(e) {
+        e.stopImmediatePropagation(); // prevent uiSettings.js from overriding showSupportLinks state
+        const currentlyOn = btn.getAttribute('aria-pressed') === 'true';
+        const el = document.querySelector('.support-links');
+        apply(!currentlyOn, el);
+        save(currentlyOn ? 'off' : 'on');
+      });
+    })();
+  </script>
 </body>
 </html>
