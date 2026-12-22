@@ -14,8 +14,8 @@
           ☰
         </button>
       </header>
-      <div class="ui-panel-inner hidden" role="document" aria-hidden="true" id="ui-panel-inner"
-        style="display:none;position:fixed;top:0;left:0;right:auto;height:100%;width:320px;box-shadow:0 4px 24px rgba(0,0,0,0.2);background:var(--color-surface,#fff);z-index:9999;">
+        <div class="ui-panel-inner hidden" role="document" aria-hidden="true" id="ui-panel-inner"
+          style="display:none;position:fixed;top:0;left:0;right:auto;height:100%;width:320px;overflow-y:auto;-webkit-overflow-scrolling:touch;box-shadow:0 4px 24px rgba(0,0,0,0.2);background:var(--color-surface,#fff);z-index:9999;">
         <header class="ui-panel-header">
           <h2 id="ui-panel-title">Display settings</h2>
           <button id="ui-close" class="btn" aria-label="Close display settings">✕</button>
@@ -49,6 +49,20 @@
           <div class="ui-controls">
             <button class="btn ui-toggle-btn" data-setting="font" data-value="inter" id="ui-font-inter">Inter (UI)</button>
             <button class="btn ui-toggle-btn" data-setting="font" data-value="eb" id="ui-font-eb">EB Garamond (Liturgical)</button>
+          </div>
+        </section>
+
+        <section class="ui-panel-section" aria-labelledby="show-variation-label">
+          <h3 id="show-variation-label">Show Variation</h3>
+          <div class="ui-controls">
+            <button class="btn ui-toggle-btn" data-setting="showVariation" data-value="on" id="ui-show-variation" aria-pressed="true">Show</button>
+          </div>
+        </section>
+
+        <section class="ui-panel-section" aria-labelledby="show-support-links-label">
+          <h3 id="show-support-links-label">Show Support Links</h3>
+          <div class="ui-controls">
+            <button class="btn ui-toggle-btn" data-setting="showSupportLinks" data-value="on" id="ui-show-support-links" aria-pressed="true">Show</button>
           </div>
         </section>
 
@@ -91,6 +105,7 @@
                 <button class="nav-btn" data-section="psalms">Psalms</button>
                 <button class="nav-btn" data-section="sundays_and_special_days">SUNDAYS & SPECIAL DAYS</button>
                 <!-- Added for new help topic: SUNDAYS & SPECIAL DAYS -->
+                <button class="nav-btn" data-section="supporting-the-app">Supporting the App</button>
                 <!-- <button class="nav-btn" data-section="navigation">Navigation</button> -->
                 <!-- <button class="nav-btn" data-section="search">Search</button> -->
                 <!-- <button class="nav-btn" data-section="license">License</button> -->
@@ -107,6 +122,7 @@
       </div>
     </div>
 
+  <script type="module" src="js/support-links.js"></script>
   <script type="module" src="js/lectionary-help.js"></script>
   <script type="module">
     import { injectLectionary } from './js/lectionary-help.js';
@@ -183,5 +199,66 @@
       }
     });
   </script>
+  <script>
+    // Support links toggle: hides/shows .support-links in the footer.
+    // State persists via localStorage under key uiPref:uiShowSupportLinks.
+    (function() {
+      const LS_KEY = 'uiPref:uiShowSupportLinks';
+      const btn = document.getElementById('ui-show-support-links');
+      if (!btn) return;
+
+      function getSaved() {
+        try { return localStorage.getItem(LS_KEY); } catch (e) { return null; }
+      }
+      function save(val) {
+        try { localStorage.setItem(LS_KEY, val); } catch (e) { /* ignore */ }
+      }
+
+      function apply(show, el) {
+        if (!el) return;
+        if (show) {
+          el.removeAttribute('hidden');
+          btn.setAttribute('aria-pressed', 'true');
+          btn.classList.add('active');
+        } else {
+          el.setAttribute('hidden', '');
+          btn.setAttribute('aria-pressed', 'false');
+          btn.classList.remove('active');
+        }
+      }
+
+      // .support-links is rendered asynchronously by support-links.js (after
+      // locale fetch), so observe the DOM for its appearance.
+      const observer = new MutationObserver(function() {
+        const el = document.querySelector('.support-links');
+        if (el) {
+          observer.disconnect();
+          const saved = getSaved();
+          apply(saved !== 'off', el);
+        }
+      });
+      observer.observe(document.body, { childList: true, subtree: true });
+
+      // Check immediately in case it already exists.
+      const existing = document.querySelector('.support-links');
+      if (existing) {
+        observer.disconnect();
+        const saved = getSaved();
+        apply(saved !== 'off', existing);
+      }
+
+      btn.addEventListener('click', function() {
+        const currentlyOn = btn.getAttribute('aria-pressed') === 'true';
+        const el = document.querySelector('.support-links');
+        apply(!currentlyOn, el);
+        save(currentlyOn ? 'off' : 'on');
+      });
+    })();
+  </script>
+  <footer class="site-footer">
+    <span class="app-version">v{{APP_VERSION}}</span>
+    <!-- sync-marker:start --><span class="sync-marker">Last synced from private commit {{SYNC_SHA}}</span><!-- sync-marker:end -->
+    <span class="footer-legal"><span id="year"></span> &copy; Stephen Stewart. Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International License.</span>
+  </footer>
 </body>
 </html>
