@@ -16,5 +16,14 @@
   "anzpb": "ANZPB",
   "lectionaryHeader": "Lectionary Header",
   "year": "Year",
-  "liturgicalColour": "Liturgical Colour"
+  "liturgicalColour": "Liturgical Colour",
+  "support": {
+    "groupLabel": "Support the Lectionary",
+    "tooltip": "Support the lectionary",
+    "message": "The lectionary is completely free and always will be. These voluntary links help keep it running — no advertising, no subscriptions, no payment processing in-app.",
+    "githubSponsors": "GitHub Sponsors",
+    "buyMeACoffee": "Buy Me a Coffee",
+    "koFi": "Ko-fi",
+    "close": "Close"
+  }
 }

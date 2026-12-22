@@ -16,5 +16,14 @@
   "anzpb": "ANZPB",
   "lectionaryHeader": "Upoko o te Pānui",
   "year": "Tau",
-  "liturgicalColour": "Tae Karakia"
+  "liturgicalColour": "Tae Karakia",
+  "support": {
+    "groupLabel": "Tautoko te Pānui",
+    "tooltip": "Tautoko te pānui",
+    "message": "He wātea te pānui, ā, ka wātea noa anō. He tautoko mā te whiringa nei — kāore i te ihirangi, kāore i te hokonga-tuku-tuku, kāore i te whakatau utu i roto i te hāngai.",
+    "githubSponsors": "GitHub Sponsors",
+    "buyMeACoffee": "Buy Me a Coffee",
+    "koFi": "Ko-fi",
+    "close": "Tātari"
+  }
 }
