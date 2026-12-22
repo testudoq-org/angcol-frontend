@@ -1,7 +1,7 @@
 # AngCol — Lectionary Frontend
 
 <!-- sync-marker:start -->
-Last synced from private commit `bc26f4b8ef9a3dca35b4d87e921c8098817fc95a`
+Last synced from private commit `b6a8a305cebd6dc72da1fa3c0d36ff6063a1057c`
 <!-- sync-marker:end -->
 
 Public static frontend for the AngCol lectionary web application (HTML/CSS/JS).
