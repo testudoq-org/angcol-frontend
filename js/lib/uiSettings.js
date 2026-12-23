@@ -19,13 +19,17 @@ import { applyHeaderVariationVisibility } from './renderers/header.js';
 export function initUISettings() {
   if (typeof document === 'undefined') return;
   const LS_PREFIX = 'uiPref:';
-  const KEYS = { layout: 'uiLayout', theme: 'uiTheme', font: 'uiFont', view: 'uiView', dateFormat: 'uiDateFormat', showVariation: 'uiShowVariation' };
+  const KEYS = { layout: 'uiLayout', theme: 'uiTheme', font: 'uiFont', view: 'uiView', dateFormat: 'uiDateFormat', showVariation: 'uiShowVariation', showSupportLinks: 'uiShowSupportLinks' };
 
   function normalizeDateFormat(value) {
     return value === 'episcopalian' ? 'episcopalian' : 'anglican';
   }
 
   function normalizeShowVariation(value) {
+    return value === 'off' ? 'off' : 'on';
+  }
+
+  function normalizeShowSupportLinks(value) {
     return value === 'off' ? 'off' : 'on';
   }
 
@@ -133,11 +137,33 @@ export function initUISettings() {
     const mainEl = document.getElementById('main');
     if (mainEl) mainEl.setAttribute('data-show-variation', showVariation);
     applyHeaderVariationVisibility(showVariation !== 'off');
+    // Show/hide support links in the footer
+    const showSupportLinks = normalizeShowSupportLinks(settings.showSupportLinks);
+    body.setAttribute('data-show-support-links', showSupportLinks);
+    if (mainEl) mainEl.setAttribute('data-show-support-links', showSupportLinks);
+    applySupportLinksVisibility(showSupportLinks !== 'off');
     // Update preview indicator font class if present
     const previewText = q('#ui-preview-indicator');
     if (previewText) {
       previewText.classList.toggle('font-eb', settings.font === 'eb');
       previewText.classList.toggle('font-inter', settings.font === 'inter');
+    }
+  }
+
+  // Show/hide the .support-links footer element and sync the
+  // #ui-show-support-links toggle button (aria-pressed / active class).
+  // Idempotent: only mutates the DOM when the desired state differs.
+  function applySupportLinksVisibility(show) {
+    const el = document.querySelector('.support-links');
+    if (!el) return;
+    const currentlyHidden = el.hasAttribute('hidden');
+    if (show === !currentlyHidden) return;
+    if (show) el.removeAttribute('hidden');
+    else el.setAttribute('hidden', '');
+    const btn = document.getElementById('ui-show-support-links');
+    if (btn) {
+      btn.setAttribute('aria-pressed', show ? 'true' : 'false');
+      btn.classList.toggle('active', show);
     }
   }
 
@@ -148,7 +174,8 @@ export function initUISettings() {
       font: loadPref(KEYS.font) || null,
       view: loadPref(KEYS.view) || 'book',
       dateFormat: normalizeDateFormat(loadPref(KEYS.dateFormat)),
-      showVariation: loadPref(KEYS.showVariation) === 'off' ? 'off' : 'on'
+      showVariation: loadPref(KEYS.showVariation) === 'off' ? 'off' : 'on',
+      showSupportLinks: loadPref(KEYS.showSupportLinks) === 'off' ? 'off' : 'on'
     };
   }
 
@@ -176,12 +203,14 @@ export function initUISettings() {
   }
 
   function persistAndApply(key, value) {
-    const mapping = { layout: KEYS.layout, theme: KEYS.theme, font: KEYS.font, view: KEYS.view, dateFormat: KEYS.dateFormat, showVariation: KEYS.showVariation };
+    const mapping = { layout: KEYS.layout, theme: KEYS.theme, font: KEYS.font, view: KEYS.view, dateFormat: KEYS.dateFormat, showVariation: KEYS.showVariation, showSupportLinks: KEYS.showSupportLinks };
     const normalizedValue = key === 'dateFormat'
       ? normalizeDateFormat(value)
       : key === 'showVariation'
         ? normalizeShowVariation(value)
-        : value;
+        : key === 'showSupportLinks'
+          ? normalizeShowSupportLinks(value)
+          : value;
     if (mapping[key]) savePref(mapping[key], normalizedValue);
     const s = getCurrentSettings();
     s[key] = normalizedValue;
@@ -414,10 +443,11 @@ export function initUISettings() {
           const mainEl = document.getElementById('main');
           if (mainEl) mainEl.setAttribute(`data-${attrName}`, value);
         } catch (e) { /* ignore */ }
-        // showVariation is a single on/off toggle: invert on each click rather
-        // than applying the button's fixed data-value (which would always be 'on').
-        const finalValue = setting === 'showVariation'
-          ? (getCurrentSettings().showVariation === 'on' ? 'off' : 'on')
+        // showVariation and showSupportLinks are single on/off toggles: invert
+        // on each click rather than applying the button's fixed data-value
+        // (which would always be 'on').
+        const finalValue = (setting === 'showVariation' || setting === 'showSupportLinks')
+          ? (getCurrentSettings()[setting] === 'on' ? 'off' : 'on')
           : value;
         persistAndApply(setting, finalValue);
       });
@@ -449,7 +479,7 @@ export function initUISettings() {
   const API = {
     get: () => getCurrentSettings(),
     set: (key, value) => {
-      if (!['layout','theme','font','view','dateFormat','showVariation'].includes(key)) throw new Error('invalid key');
+      if (!['layout','theme','font','view','dateFormat','showVariation','showSupportLinks'].includes(key)) throw new Error('invalid key');
       persistAndApply(key, value);
     },
     reset: () => {
@@ -464,6 +494,19 @@ export function initUISettings() {
   // Apply saved settings immediately
   const s = getCurrentSettings();
   applySettings(s);
+
+  // Keep .support-links visibility in sync with the saved setting across
+  // async re-renders by support-links.js (it removes/re-adds .support-links).
+  // Observe childList only (not attributes) to avoid loops with applySettings.
+  try {
+    const supportLinksObserver = new MutationObserver(() => {
+      const el = document.querySelector('.support-links');
+      if (!el) return;
+      const show = normalizeShowSupportLinks(getCurrentSettings().showSupportLinks) !== 'off';
+      applySupportLinksVisibility(show);
+    });
+    supportLinksObserver.observe(document.body, { childList: true, subtree: true });
+  } catch (e) { /* ignore */ }
 
   // Setup panel interactions
   try { setupPanel(); } catch (e) { console.warn('UISettings: failed to setup panel', e); }
