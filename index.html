@@ -72,14 +72,6 @@
           <!-- Robust date picker initialization script -->
           <!-- Date-picker initialization logic moved to js/main.js -->
 
-          <div class="actions">
-            <button class="btn btn-primary btn-deemphasized" id="load-day" aria-label="Load selected day">Load Day</button>
-            <button class="btn" id="load-today" aria-label="Load today">Today</button>
-            <button class="btn btn-secondary" id="open-help-inline" aria-label="Open quick start guide">?</button>
-            <!-- Load Month button removed as requested -->
-            <button class="btn btn-secondary" id="prev-day" aria-label="Previous day">← Previous Day</button>
-            <button class="btn btn-secondary" id="next-day" aria-label="Next day">Next Day →</button>
-          </div>
         </div>
       </section>
 
@@ -110,9 +102,20 @@
       </aside>
     </main>
 
+    <!-- Fixed bottom nav: placed outside .container so position:fixed resolves
+         relative to the viewport, not the flex container (Chromium quirk). -->
+    <div class="actions">
+      <button class="btn btn-primary btn-deemphasized" id="load-day" aria-label="Load selected day">Load Day</button>
+      <button class="btn" id="load-today" aria-label="Load today">Today</button>
+      <button class="btn btn-secondary" id="open-help-inline" aria-label="Open quick start guide">?</button>
+      <!-- Load Month button removed as requested -->
+      <button class="btn btn-secondary" id="prev-day" aria-label="Previous day">← Previous Day</button>
+      <button class="btn btn-secondary" id="next-day" aria-label="Next day">Next Day →</button>
+    </div>
+
     <footer class="site-footer">
-      <span class="app-version">v1.0.4</span>
-      <!-- sync-marker:start --><span class="sync-marker">Last synced from private commit bc26f4b8ef9a3dca35b4d87e921c8098817fc95a</span><!-- sync-marker:end -->
+      <span class="app-version">v1.0.12</span>
+      <!-- sync-marker:start --><span class="sync-marker">Last synced from private commit d820d50a52b2c9353936af375b48274034324ee9</span><!-- sync-marker:end -->
       <span class="footer-legal"><span id="year"></span> &copy; Stephen Stewart. Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International License.</span>
     </footer>
   </div>  <!-- End parallax wrapper -->
@@ -206,6 +209,13 @@
           </div>
         </section>
 
+        <section class="ui-panel-section" data-ui-tier="more" aria-labelledby="show-support-links-label">
+          <h3 id="show-support-links-label">Show Support Links</h3>
+          <div class="ui-controls">
+            <button class="btn ui-toggle-btn" data-setting="showSupportLinks" data-value="on" id="ui-show-support-links" aria-pressed="true">Show</button>
+          </div>
+        </section>
+
         <section class="ui-panel-section" data-ui-tier="quick" aria-labelledby="preview-label">
           <h3 id="preview-label">Preview</h3>
           <div class="ui-preview">
@@ -225,6 +235,7 @@
   <!-- Consolidated application script -->
   <script src="js/lectionary-help.js" type="module"></script>
   <script src="js/main.js" type="module"></script>
+  <script src="js/support-links.js" type="module"></script>
   <script src="js/index-bootstrap.js" type="module"></script>
   <script src="js/pwa.js" type="module"></script>
 </body>
