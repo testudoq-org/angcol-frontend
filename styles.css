@@ -961,14 +961,15 @@ input#date-picker {
   appearance: textfield;
 }
 
-/* Light mode: ensure native calendar indicator is visible and retains its default (dark) appearance */
+/* Light mode: darken the native calendar indicator so it is clearly visible on light backgrounds */
 input#date-picker::-webkit-calendar-picker-indicator {
   display: inline-block;
   -webkit-appearance: auto;
   appearance: auto;
   pointer-events: auto;
-  filter: none !important;       /* keep native (dark) glyph color */
-  -webkit-filter: none !important;
+  /* darken the native glyph so it is clearly visible on light backgrounds */
+  filter: brightness(0.45) saturate(1.4) !important;
+  -webkit-filter: brightness(0.45) saturate(1.4) !important;
   opacity: 1 !important;
 }
 
@@ -1007,6 +1008,17 @@ body.theme-dark input#date-picker::-webkit-calendar-picker-indicator {
   pointer-events: auto !important;
   filter: invert(1) brightness(1.6) saturate(0.9) !important;
   -webkit-filter: invert(1) brightness(1.6) saturate(0.9) !important;
+  opacity: 1 !important;
+}
+
+/* Light mode theme class: darken the native calendar indicator so it is clearly visible on light backgrounds */
+body.theme-light input#date-picker::-webkit-calendar-picker-indicator {
+  display: inline-block !important;
+  -webkit-appearance: auto !important;
+  appearance: auto !important;
+  pointer-events: auto !important;
+  filter: brightness(0.45) saturate(1.4) !important;
+  -webkit-filter: brightness(0.45) saturate(1.4) !important;
   opacity: 1 !important;
 }
 
@@ -1293,7 +1305,7 @@ body.theme-dark input[type="date"]::placeholder {
   display: flex;
   gap: var(--space-2);
   flex-wrap: wrap;
-  justify-content: stretch;
+  justify-content: center;
 }
 
 .btn-deemphasized {
@@ -2930,6 +2942,170 @@ body.theme-dark input[type="date"]::placeholder {
   text-align: center;
 }
 
+/* --- Voluntary support links (footer) --- */
+/* Scoped to .site-footer .support-links only — no global changes. */
+/* Conditional container: only exists in the DOM when >=1 valid URL is configured. */
+.site-footer .support-links {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0;
+  margin-top: 0.25rem;
+  flex-wrap: wrap;
+}
+
+.site-footer .support-links[hidden],
+.site-footer .support-links.hidden {
+  display: none !important;
+}
+
+.site-footer .support-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  height: 44px;
+  border-radius: 0.5rem;
+  background: rgba(35, 36, 42, 0.8);
+  color: #fff;
+  text-decoration: none;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+  padding: 0 0.5rem;
+}
+
+.site-footer .support-icon {
+  display: block;
+  height: 28px;
+  max-width: 140px;
+  object-fit: contain;
+}
+
+.site-footer .support-link:hover,
+.site-footer .support-link:focus {
+  background: rgba(35, 36, 42, 0.9);
+}
+
+.site-footer .support-link:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+/* Desktop tooltip: child of each link, shown on hover/focus (CSS), hidden on Escape (JS).
+   Lives inside the link so hovering the tooltip keeps it visible. */
+.site-footer .support-tooltip {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%) translateY(-6px);
+  margin-bottom: 6px;
+  background: rgba(35, 36, 42, 0.9);
+  color: #fff;
+  padding: 0.15rem 0.45rem;
+  border-radius: 0.2rem;
+  font-size: 0.65rem;
+  line-height: 1.3;
+  white-space: nowrap;
+  pointer-events: auto;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.15s ease, visibility 0.15s ease;
+  z-index: 20;
+}
+
+.site-footer .support-tooltip.visible {
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-footer .support-link {
+    transition: none;
+  }
+  .site-footer .support-tooltip {
+    transition: none;
+  }
+}
+
+/* --- Touch panel (hover: none devices) --- */
+.support-touch-panel {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  align-items: center;
+  justify-content: center;
+}
+.support-touch-panel[aria-hidden="false"] {
+  display: flex;
+}
+.support-touch-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+}
+.support-touch-panel-inner {
+  position: relative;
+  background: var(--bg-card, #fff);
+  color: var(--text-primary, #23242a);
+  padding: 1.25rem 1rem;
+  border-radius: 0.75rem;
+  max-width: min(340px, 92vw);
+  width: 92vw;
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.24);
+  border: 1px solid var(--border-primary, rgba(0, 0, 0, 0.06));
+}
+.support-touch-close {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.75rem;
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  line-height: 1;
+  color: inherit;
+  cursor: pointer;
+  padding: 0.25rem;
+  border-radius: 0.25rem;
+}
+.support-touch-close:hover,
+.support-touch-close:focus {
+  background: rgba(0, 0, 0, 0.1);
+}
+.support-touch-title {
+  margin: 0 0 0.5rem 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+.support-touch-message {
+  margin: 0 0 0.75rem 0;
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+.support-touch-links {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.support-touch-link {
+  display: block;
+  padding: 0.5rem 0.75rem;
+  background: rgba(0, 0, 0, 0.04);
+  color: inherit;
+  text-decoration: none;
+  border-radius: 0.4rem;
+  font-size: 0.9rem;
+}
+.support-touch-link:hover,
+.support-touch-link:focus {
+  background: rgba(0, 0, 0, 0.08);
+}
+
+
 #verse-card-container {
 }
 
@@ -3546,6 +3722,10 @@ body.font-inter {
     -moz-transition: none !important;
     transition: none !important;
   }
+  /* Disable the rotating dots_border animation under reduced motion */
+  .reading-text .dots_border::before {
+    animation: none !important;
+  }
 }
 
 /* Ensure hidden UI elements are not focusable via keyboard */
@@ -3991,9 +4171,8 @@ body[data-view-mode="reader"] button#ui-view-reader,
     padding: 16px;
   }
   .actions {
-    margin-left: auto;
-    width: auto;
-    justify-content: flex-end;
+    width: 100%;
+    justify-content: center;
     flex-wrap: nowrap;
   }
   .actions > * {
@@ -4136,8 +4315,9 @@ html {
   }
 
   .actions {
-    display: flex;
+    display: none;
     flex-direction: column;
+    align-items: center;
     gap: var(--space-3);
     width: 100%;
     position: fixed;
@@ -4149,12 +4329,14 @@ html {
     padding: var(--space-3);
     border-top: 1px solid var(--border-color);
     transform: translateZ(0);
+    pointer-events: none;
   }
 
   .actions > .btn {
-    width: 100%;
+    min-width: 48px;
     min-height: 48px;
     justify-content: center;
+    pointer-events: auto;
   }
 
   .container {
@@ -4272,6 +4454,7 @@ html {
   .actions > .btn {
     min-height: 48px;
     font-size: 1rem;
+    pointer-events: auto;
   }
 
   .ui-hamburger {
@@ -4309,5 +4492,6 @@ html {
   .actions > .btn {
     min-width: 48px;
     flex: 1 1 auto;
+    pointer-events: auto;
   }
 }
